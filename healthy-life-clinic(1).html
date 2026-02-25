@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Healthy Life Clinic — Bridging Rural Healthcare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --primary: #0077cc;
+  --primary-dark: #005fa3;
+  --primary-light: #e8f4fd;
+  --accent: #00b894;
+  --accent-dark: #019270;
+  --danger: #ef4444;
+  --warning: #f97316;
+  --success: #22c55e;
+  --bg: #f0f6ff;
+  --surface: #ffffff;
+  --surface2: #f5f9ff;
+  --text: #1a2332;
+  --text-muted: #6b7280;
+  --border: #dde8f5;
+  --shadow: 0 4px 24px rgba(0,119,204,0.08);
+  --shadow-lg: 0 12px 48px rgba(0,119,204,0.14);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font: 'Sora', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --nav-height: 68px;
+}
+[data-theme="dark"] {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface2: #1c2430;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --border: #30363d;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow-lg: 0 12px 48px rgba(0,0,0,0.5);
+  --primary-light: #0d2137;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.6;transition:background 0.3s,color 0.3s;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+button{cursor:pointer;border:none;font-family:var(--font);}
+input,textarea,select{font-family:var(--font-body);font-size:0.95rem;}
+
+/* ── PAGE SECTIONS HIDDEN UNTIL LOGIN ── */
+#main-content{display:none;}
+
+/* ════════════════════════════════
+   LOGIN / SIGNUP PAGE
+════════════════════════════════ */
+#auth-page{
+  min-height:100vh;display:flex;align-items:stretch;
+  background:var(--bg);
+}
+.auth-left{
+  flex:1;
+  background:linear-gradient(135deg,#0077cc 0%,#005fa3 50%,#00b894 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:3rem;color:white;position:relative;overflow:hidden;
+}
+.auth-left::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='40' cy='40' r='30'/%3E%3C/g%3E%3C/svg%3E");
+}
+.auth-left-content{position:relative;z-index:1;text-align:center;max-width:360px;}
+.auth-brand{font-family:var(--font);font-size:2rem;font-weight:800;margin-bottom:1rem;}
+.auth-brand span{font-size:2.5rem;}
+.auth-tagline{font-size:1.1rem;opacity:0.9;margin-bottom:2.5rem;line-height:1.7;}
+.auth-features{display:flex;flex-direction:column;gap:1rem;}
+.auth-feat{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:12px;padding:0.9rem 1.2rem;
+  backdrop-filter:blur(10px);
+}
+.auth-feat .feat-icon{font-size:1.4rem;flex-shrink:0;}
+.auth-feat .feat-text{font-size:0.9rem;font-weight:500;}
+
+.auth-right{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  padding:2rem;background:var(--surface);
+}
+.auth-box{width:100%;max-width:440px;}
+.auth-box h2{
+  font-family:var(--font);font-size:1.8rem;font-weight:800;
+  color:var(--text);margin-bottom:0.4rem;
+}
+.auth-box .auth-sub{color:var(--text-muted);font-size:0.95rem;margin-bottom:2rem;}
+.auth-tabs{
+  display:flex;gap:4px;background:var(--bg);
+  border-radius:12px;padding:4px;margin-bottom:2rem;
+}
+.auth-tab{
+  flex:1;padding:0.6rem;border-radius:10px;
+  font-size:0.9rem;font-weight:600;color:var(--text-muted);
+  background:none;transition:all 0.2s;
+}
+.auth-tab.active{background:var(--surface);color:var(--primary);box-shadow:var(--shadow);}
+
+.form-group{margin-bottom:1.25rem;}
+.form-group label{display:block;font-size:0.85rem;font-weight:600;color:var(--text-muted);margin-bottom:0.4rem;}
+.input-wrap{position:relative;}
+.input-wrap input,.input-wrap select{
+  width:100%;padding:0.8rem 1rem;padding-right:2.5rem;
+  border:2px solid var(--border);border-radius:var(--radius-sm);
+  background:var(--bg);color:var(--text);transition:border-color 0.2s;
+}
+.input-wrap input:focus,.input-wrap select:focus{outline:none;border-color:var(--primary);}
+.input-wrap .eye-btn{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  background:none;color:var(--text-muted);font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  transition:color 0.2s;padding:2px;
+}
+.input-wrap .eye-btn:hover{color:var(--primary);}
+
+.btn-auth{
+  width:100%;padding:0.9rem;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:white;border-radius:var(--radius-sm);
+  font-size:1rem;font-weight:700;transition:all 0.2s;
+  margin-top:0.5rem;
+}
+.btn-auth:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,119,204,0.4);}
+.auth-divider{
+  display:flex;align-items:center;gap:1rem;
+  margin:1.5rem 0;color:var(--text-muted);font-size:0.85rem;
+}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-switch{text-align:center;font-size:0.9rem;color:var(--text-muted);margin-top:1.25rem;}
+.auth-switch a{color:var(--primary);font-weight:600;cursor:pointer;}
+.auth-form{display:none;}
+.auth-form.active{display:block;}
+
+/* ════════════════════════════════
+   NAVIGATION
+════════════════════════════════ */
+nav{
+  position:sticky;top:0;z-index:200;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  height:var(--nav-height);
+  box-shadow:0 2px 16px rgba(0,119,204,0.06);
+  transition:background 0.3s;
+}
+.nav-inner{
+  max-width:1300px;margin:0 auto;
+  padding:0 1.5rem;height:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:10px;
+  font-family:var(--font);font-weight:800;font-size:1.2rem;
+  color:var(--primary);white-space:nowrap;
+}
+.nav-links{
+  display:flex;align-items:center;gap:0.2rem;list-style:none;
+}
+.nav-links a{
+  padding:0.45rem 0.75rem;border-radius:var(--radius-sm);
+  font-size:0.88rem;font-weight:500;color:var(--text-muted);transition:all 0.2s;
+}
+.nav-links a:hover,.nav-links a.active{background:var(--primary-light);color:var(--primary);}
+.nav-right{display:flex;align-items:center;gap:0.6rem;}
+
+/* Theme Toggle */
+.toggle-track{
+  width:50px;height:26px;background:var(--border);
+  border-radius:50px;position:relative;cursor:pointer;transition:background 0.3s;
+}
+[data-theme="dark"] .toggle-track{background:var(--primary);}
+.toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:20px;height:20px;background:white;border-radius:50%;
+  transition:transform 0.3s;display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+[data-theme="dark"] .toggle-thumb{transform:translateX(24px);}
+
+/* Profile in nav */
+.nav-profile{
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  padding:0.35rem 0.75rem 0.35rem 0.35rem;
+  border-radius:50px;border:1px solid var(--border);
+  background:var(--surface2);transition:all 0.2s;position:relative;
+}
+.nav-profile:hover{border-color:var(--primary);}
+.nav-avatar{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;font-weight:700;color:white;overflow:hidden;
+  flex-shrink:0;
+}
+.nav-avatar img{width:100%;height:100%;object-fit:cover;}
+.nav-profile-name{font-size:0.85rem;font-weight:600;color:var(--text);}
+.nav-dropdown{
+  position:absolute;top:calc(100% + 10px);right:0;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:0.75rem;
+  box-shadow:var(--shadow-lg);min-width:200px;
+  display:none;z-index:300;
+}
+.nav-dropdown.open{display:block;animation:dropIn 0.2s ease;}
+@keyframes dropIn{from{opacity:0;transform:translateY(-8px);}to{opacity:1;transform:translateY(0);}}
+.dropdown-item{
+  display:flex;align-items:center;gap:10px;
+  padding:0.6rem 0.75rem;border-radius:8px;
+  font-size:0.88rem;color:var(--text);cursor:pointer;transition:background 0.2s;
+}
+.dropdown-item:hover{background:var(--primary-light);color:var(--primary);}
+.dropdown-divider{height:1px;background:var(--border);margin:0.5rem 0;}
+
+/* Three-bar menu (hamburger right menu) */
+.three-bar-btn{
+  display:flex;flex-direction:column;gap:4px;
+  background:var(--surface2);border:1px solid var(--border);
+  padding:8px 10px;border-radius:10px;cursor:pointer;transition:all 0.2s;
+  position:relative;
+}
+.three-bar-btn span{width:20px;height:2px;background:var(--text);border-radius:2px;display:block;transition:all 0.3s;}
+.three-bar-btn:hover{border-color:var(--primary);background:var(--primary-light);}
+.three-bar-btn:hover span{background:var(--primary);}
+.sidebar-panel{
+  position:fixed;top:0;right:-340px;width:320px;height:100vh;
+  background:var(--surface);border-left:1px solid var(--border);
+  box-shadow:var(--shadow-lg);z-index:500;
+  transition:right 0.35s cubic-bezier(0.4,0,0.2,1);
+  display:flex;flex-direction:column;
+}
+.sidebar-panel.open{right:0;}
+.sidebar-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:499;
+  display:none;backdrop-filter:blur(3px);
+}
+.sidebar-overlay.open{display:block;}
+.sidebar-header{
+  padding:1.5rem;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.sidebar-header h3{font-family:var(--font);font-size:1.1rem;font-weight:700;}
+.sidebar-close{
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--text-muted);width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.sidebar-body{flex:1;overflow-y:auto;padding:1.25rem;}
+.sidebar-section{margin-bottom:1.75rem;}
+.sidebar-section h4{
+  font-size:0.78rem;font-weight:700;text-transform:uppercase;
+  letter-spacing:0.08em;color:var(--text-muted);margin-bottom:0.75rem;
+}
+.sidebar-item{
+  display:flex;align-items:center;gap:12px;
+  padding:0.75rem 1rem;border-radius:10px;
+  cursor:pointer;transition:all 0.2s;border:1px solid transparent;
+  margin-bottom:0.4rem;
+}
+.sidebar-item:hover{background:var(--primary-light);border-color:var(--border);color:var(--primary);}
+.sidebar-item .si-icon{font-size:1.2rem;width:32px;text-align:center;}
+.sidebar-item .si-text{font-size:0.9rem;font-weight:500;}
+/* Language grid in sidebar */
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;}
+.lang-card{
+  padding:0.6rem 0.75rem;border-radius:10px;
+  border:2px solid var(--border);background:var(--surface2);
+  cursor:pointer;transition:all 0.2s;text-align:center;
+  font-size:0.85rem;font-weight:600;
+}
+.lang-card:hover,.lang-card.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+.lang-card .lang-flag{font-size:1.3rem;display:block;margin-bottom:2px;}
+
+/* ════════════════════════════════
+   HERO
+════════════════════════════════ */
+.hero{
+  background:linear-gradient(135deg,#0077cc 0%,#005fa3 55%,#004080 100%);
+  color:white;padding:5rem 1.5rem;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);padding:0.4rem 1rem;border-radius:50px;font-size:0.85rem;margin-bottom:1.5rem;}
+.hero h1{font-family:var(--font);font-size:clamp(2rem,4vw,3rem);font-weight:800;line-height:1.2;margin-bottom:1.25rem;}
+.hero h1 span{color:#7dd3fc;}
+.hero p{font-size:1.1rem;opacity:0.88;margin-bottom:2rem;line-height:1.8;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-hero-primary{padding:0.9rem 2rem;background:white;color:var(--primary);border-radius:12px;font-weight:700;font-size:1rem;transition:all 0.2s;}
+.btn-hero-primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.2);}
+.btn-hero-secondary{padding:0.9rem 2rem;background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);border-radius:12px;font-weight:600;font-size:1rem;transition:all 0.2s;}
+.btn-hero-secondary:hover{background:rgba(255,255,255,0.25);}
+.hero-stats{display:flex;gap:1.5rem;margin-top:2.5rem;flex-wrap:wrap;}
+.hero-stat{text-align:center;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:1rem 1.5rem;}
+.hero-stat .num{font-family:var(--font);font-size:1.8rem;font-weight:800;}
+.hero-stat .lbl{font-size:0.8rem;opacity:0.8;}
+.hero-visual{display:flex;align-items:center;justify-content:center;}
+.hero-card-float{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:20px;padding:2rem;text-align:center;backdrop-filter:blur(10px);max-width:300px;width:100%;animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.hero-card-float .icon{font-size:3.5rem;margin-bottom:1rem;}
+.hero-card-float h3{font-family:var(--font);font-size:1.2rem;margin-bottom:0.5rem;}
+.hero-card-float p{font-size:0.9rem;opacity:0.8;}
+.hero-badges{display:flex;gap:0.5rem;justify-content:center;margin-top:1rem;flex-wrap:wrap;}
+.hero-badge{background:rgba(255,255,255,0.2);padding:0.25rem 0.75rem;border-radius:50px;font-size:0.78rem;border:1px solid rgba(255,255,255,0.3);}
+
+/* ════════════════════════════════
+   SECTIONS COMMON
+════════════════════════════════ */
+section{padding:5rem 1.5rem;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:3rem;}
+.section-tag{display:inline-flex;align-items:center;gap:8px;background:var(--primary-light);color:var(--primary);padding:0.4rem 1rem;border-radius:50px;font-size:0.85rem;font-weight:600;margin-bottom:1rem;}
+.section-header h2{font-family:var(--font);font-size:clamp(1.6rem,3vw,2.4rem);font-weight:800;margin-bottom:0.75rem;color:var(--text);}
+.section-header p{color:var(--text-muted);font-size:1.05rem;max-width:580px;margin:0 auto;}
+
+/* ════════════════════════════════
+   DASHBOARD (PROFILE + DETAILS)
+════════════════════════════════ */
+#dashboard{background:var(--surface2);}
+.dashboard-grid{display:grid;grid-template-columns:300px 1fr;gap:2rem;}
+.profile-card{
+  background:var(--surface);border-radius:var(--radius);
+  border:1px solid var(--border);box-shadow:var(--shadow);
+  padding:2rem;text-align:center;
+}
+.profile-photo-wrap{position:relative;display:inline-block;margin-bottom:1.25rem;}
+.profile-photo{
+  width:100px;height:100px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;font-weight:700;color:white;
+  border:4px solid var(--primary-light);overflow:hidden;
+  margin:0 auto;
+}
+.profile-photo img{width:100%;height:100%;object-fit:cover;}
+.profile-photo-upload{
+  position:absolute;bottom:4px;right:4px;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--primary);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;cursor:pointer;border:2px solid var(--surface);
+}
+.profile-name-big{font-family:var(--font);font-size:1.3rem;font-weight:800;color:var(--text);}
+.profile-email{font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem;}
+.profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:1.5rem;}
+.ps-item{background:var(--surface2);border-radius:10px;padding:0.75rem;text-align:center;border:1px solid var(--border);}
+.ps-num{font-family:var(--font);font-size:1.4rem;font-weight:800;color:var(--primary);}
+.ps-lbl{font-size:0.75rem;color:var(--text-muted);margin-top:2px;}
+.profile-badge{display:inline-flex;align-items:center;gap:6px;background:var(--primary-light);color:var(--primary);padding:0.3rem 0.9rem;border-radius:50px;font-size:0.8rem;font-weight:600;margin-top:1rem;}
+
+.dashboard-right{display:flex;flex-direction:column;gap:1.5rem;}
+.dash-card{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);box-shadow:var(--shadow);padding:1.5rem;}
+.dash-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
+.dash-card-header h3{font-family:var(--font);font-size:1.05rem;font-weight:700;}
+.dash-card-header .see-all{font-size:0.82rem;color:var(--primary);font-weight:600;cursor:pointer;}
+.apt-list{display:flex;flex-direction:column;gap:0.75rem;}
+.apt-item{
+  display:flex;align-items:center;gap:12px;
+  padding:0.9rem;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface2);
+  transition:all 0.2s;
+}
+.apt-item:hover{border-color:var(--primary);background:var(--primary-light);}
+.apt-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:var(--primary-light);display:flex;align-items:center;
+  justify-content:center;font-size:1.3rem;flex-shrink:0;
+}
+.apt-info{flex:1;}
+.apt-type{font-weight:600;font-size:0.9rem;color:var(--text);}
+.apt-date{font-size:0.8rem;color:var(--text-muted);margin-top:2px;}
+.apt-status{
+  padding:0.25rem 0.75rem;border-radius:50px;
+  font-size:0.75rem;font-weight:700;
+}
+.status-confirmed{background:#dcfce7;color:#16a34a;}
+.status-pending{background:#fef9c3;color:#ca8a04;}
+.status-completed{background:var(--primary-light);color:var(--primary);}
+[data-theme="dark"] .status-confirmed{background:rgba(34,197,94,0.15);}
+[data-theme="dark"] .status-pending{background:rgba(234,179,8,0.15);}
+
+/* ════════════════════════════════
+   SERVICES
+════════════════════════════════ */
+#services{background:var(--bg);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.service-card{background:var(--surface);border-radius:var(--radius);padding:1.75rem;border:1px solid var(--border);box-shadow:var(--shadow);transition:all 0.3s;cursor:pointer;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--primary),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon{width:56px;height:56px;background:var(--primary-light);border-radius:14px;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:center;font-size:1.75rem;}
+.service-card h3{font-family:var(--font);font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;}
+.service-card p{color:var(--text-muted);font-size:0.9rem;line-height:1.6;margin-bottom:1rem;}
+.service-link{color:var(--primary);font-size:0.88rem;font-weight:600;}
+
+/* ════════════════════════════════
+   AI TRIAGE
+════════════════════════════════ */
+#ai-check{background:var(--surface2);}
+.triage-container{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start;}
+.triage-form-card{background:var(--surface);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);box-shadow:var(--shadow);}
+.triage-form-card h3{font-family:var(--font);font-size:1.25rem;margin-bottom:0.5rem;}
+.triage-form-card .sub{color:var(--text-muted);font-size:0.9rem;margin-bottom:1.5rem;}
+.location-bar{background:var(--primary-light);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.6rem 1rem;display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--primary);margin-bottom:1rem;cursor:pointer;}
+#symptom-input{width:100%;padding:1rem;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);resize:vertical;min-height:120px;transition:border-color 0.2s;font-size:0.95rem;}
+#symptom-input:focus{outline:none;border-color:var(--primary);}
+#symptom-input::placeholder{color:var(--text-muted);}
+/* Plus button attachment row */
+.attach-row{display:flex;align-items:center;gap:0.5rem;margin-top:0.5rem;margin-bottom:1rem;position:relative;}
+.plus-btn{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--primary);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;cursor:pointer;border:none;
+  transition:all 0.2s;flex-shrink:0;
+}
+.plus-btn:hover{background:var(--primary-dark);transform:rotate(45deg);}
+.attach-options{
+  display:none;position:absolute;bottom:calc(100% + 10px);left:0;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:0.75rem;
+  box-shadow:var(--shadow-lg);z-index:50;
+  display:none;
+  flex-wrap:wrap;gap:0.5rem;min-width:280px;
+}
+.attach-options.open{display:flex;}
+.attach-opt{
+  display:flex;align-items:center;gap:8px;
+  padding:0.6rem 0.9rem;border-radius:8px;
+  background:var(--surface2);border:1px solid var(--border);
+  font-size:0.85rem;font-weight:500;cursor:pointer;
+  transition:all 0.2s;color:var(--text);
+}
+.attach-opt:hover{background:var(--primary-light);color:var(--primary);border-color:var(--primary);}
+.attach-label{font-size:0.82rem;color:var(--text-muted);}
+.quick-symptoms{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem;}
+.quick-sym{padding:0.3rem 0.8rem;background:var(--primary-light);color:var(--primary);border-radius:50px;font-size:0.82rem;cursor:pointer;border:1px solid transparent;transition:all 0.2s;}
+.quick-sym:hover{border-color:var(--primary);}
+.btn-analyze{width:100%;padding:1rem;background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;border-radius:var(--radius-sm);font-size:1rem;font-weight:700;transition:all 0.2s;display:flex;align-items:center;justify-content:center;gap:10px;}
+.btn-analyze:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,119,204,0.35);}
+.btn-analyze:disabled{opacity:0.7;cursor:not-allowed;}
+.spinner{width:20px;height:20px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.8s linear infinite;display:none;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.result-panel{background:var(--surface);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);box-shadow:var(--shadow);min-height:300px;display:flex;flex-direction:column;}
+.result-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--text-muted);}
+.result-empty .big-icon{font-size:3rem;margin-bottom:1rem;opacity:0.4;}
+.result-content{display:none;}
+.risk-badge{display:inline-flex;align-items:center;gap:8px;padding:0.5rem 1.25rem;border-radius:50px;font-weight:700;font-family:var(--font);font-size:1rem;margin-bottom:1.25rem;}
+.result-info{margin-bottom:1.25rem;}
+.result-info .label{font-size:0.8rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.35rem;}
+.result-info .value{font-size:1rem;color:var(--text);font-weight:500;}
+.referral-card{border-radius:var(--radius-sm);padding:1.25rem;border:2px solid;margin-top:auto;}
+.referral-card .ref-title{font-weight:700;font-size:0.95rem;margin-bottom:0.35rem;}
+.referral-card .ref-msg{font-size:0.88rem;color:var(--text-muted);}
+.impact-bar{background:linear-gradient(135deg,var(--primary-light),#e8fdf5);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;margin-top:1rem;}
+.impact-bar .impact-title{font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);margin-bottom:0.35rem;}
+.impact-bar .impact-text{font-size:0.88rem;color:var(--text-muted);line-height:1.6;}
+[data-theme="dark"] .impact-bar{background:rgba(0,119,204,0.1);}
+.referral-section{display:none;}
+.referral-section.show{display:block;margin-top:1.5rem;}
+.referral-action-card{border-radius:var(--radius);padding:1.5rem;border:2px solid;text-align:center;}
+.referral-action-card .ra-icon{font-size:2.5rem;margin-bottom:0.75rem;}
+.referral-action-card h4{font-family:var(--font);font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;}
+.referral-action-card p{color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;}
+.btn-referral{padding:0.75rem 1.75rem;border-radius:var(--radius-sm);font-weight:700;color:white;font-size:0.95rem;transition:all 0.2s;display:inline-block;cursor:pointer;border:none;}
+.btn-referral:hover{transform:translateY(-2px);opacity:0.92;}
+
+/* ════════════════════════════════
+   CHECKUPS
+════════════════════════════════ */
+#checkups{background:var(--bg);}
+.checkups-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem;}
+.checkup-item{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;text-align:center;cursor:pointer;transition:all 0.2s;}
+.checkup-item:hover,.checkup-item.selected{border-color:var(--primary);background:var(--primary-light);}
+.checkup-item .ci-icon{font-size:2rem;margin-bottom:0.5rem;}
+.checkup-item .ci-name{font-size:0.88rem;font-weight:600;}
+
+/* ════════════════════════════════
+   VACCINATION
+════════════════════════════════ */
+#vaccination{background:var(--surface2);}
+.vaccine-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem;}
+.vaccine-card{background:var(--surface);border-radius:var(--radius-sm);border:2px solid var(--border);padding:1.25rem;text-align:center;cursor:pointer;transition:all 0.2s;}
+.vaccine-card:hover,.vaccine-card.selected{border-color:var(--accent);background:#e8fdf5;}
+[data-theme="dark"] .vaccine-card:hover,[data-theme="dark"] .vaccine-card.selected{background:rgba(0,184,148,0.1);}
+.vaccine-card .vc-icon{font-size:2rem;margin-bottom:0.5rem;}
+.vaccine-card .vc-name{font-size:0.88rem;font-weight:600;}
+.dose-selector{display:flex;gap:0.75rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.dose-btn{padding:0.5rem 1.25rem;border:2px solid var(--border);border-radius:50px;background:var(--surface);color:var(--text-muted);font-weight:600;font-size:0.88rem;cursor:pointer;transition:all 0.2s;}
+.dose-btn.active{border-color:var(--accent);background:#e8fdf5;color:var(--accent);}
+[data-theme="dark"] .dose-btn.active{background:rgba(0,184,148,0.1);}
+
+/* ════════════════════════════════
+   TELEMEDICINE
+════════════════════════════════ */
+#telemedicine{background:var(--bg);}
+.tele-container{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.tele-info h3{font-family:var(--font);font-size:1.5rem;font-weight:800;margin-bottom:1rem;}
+.tele-info p{color:var(--text-muted);margin-bottom:1.5rem;line-height:1.8;}
+.tele-features{display:flex;flex-direction:column;gap:0.75rem;}
+.tele-feat{display:flex;align-items:center;gap:12px;padding:0.75rem 1rem;background:var(--surface);border-radius:var(--radius-sm);border:1px solid var(--border);}
+.tele-feat .feat-icon{width:36px;height:36px;background:var(--primary-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.tele-feat .feat-text{font-size:0.9rem;font-weight:500;}
+
+/* ════════════════════════════════
+   EMERGENCY
+════════════════════════════════ */
+#emergency{background:linear-gradient(135deg,#fff1f1,#fef2f2);}
+[data-theme="dark"] #emergency{background:rgba(239,68,68,0.06);}
+.emergency-content{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.emergency-info h3{font-family:var(--font);font-size:1.5rem;color:var(--danger);font-weight:800;margin-bottom:1rem;}
+.emergency-info p{color:var(--text-muted);margin-bottom:1.5rem;}
+.emergency-contact{background:var(--danger);color:white;border-radius:var(--radius);padding:1.5rem;text-align:center;}
+.emergency-contact .ec-num{font-family:var(--font);font-size:2.5rem;font-weight:800;margin-bottom:0.25rem;}
+.emergency-contact .ec-label{font-size:0.9rem;opacity:0.85;}
+
+/* ════════════════════════════════
+   ABOUT
+════════════════════════════════ */
+#about{background:var(--surface2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;}
+.about-text h2{font-family:var(--font);font-size:2rem;font-weight:800;margin-bottom:1rem;}
+.about-text p{color:var(--text-muted);margin-bottom:1rem;line-height:1.8;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.about-stat{background:var(--surface);border-radius:var(--radius-sm);padding:1.25rem;border:1px solid var(--border);text-align:center;box-shadow:var(--shadow);}
+.about-stat .num{font-family:var(--font);font-size:2rem;font-weight:800;color:var(--primary);}
+.about-stat .lbl{font-size:0.85rem;color:var(--text-muted);margin-top:0.25rem;}
+
+/* ════════════════════════════════
+   CONTACT
+════════════════════════════════ */
+#contact{background:var(--bg);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem;}
+.contact-info h3{font-family:var(--font);font-size:1.5rem;font-weight:800;margin-bottom:1rem;}
+.contact-info p{color:var(--text-muted);margin-bottom:1.5rem;}
+.contact-items{display:flex;flex-direction:column;gap:1rem;}
+.contact-item{display:flex;align-items:center;gap:12px;padding:1rem;background:var(--surface);border-radius:var(--radius-sm);border:1px solid var(--border);}
+.contact-item .ci-icon-wrap{width:44px;height:44px;background:var(--primary-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.contact-item .ci-label{font-size:0.8rem;color:var(--text-muted);}
+.contact-item .ci-value{font-weight:600;color:var(--text);}
+
+/* ════════════════════════════════
+   FORMS
+════════════════════════════════ */
+.form-card{background:var(--surface);border-radius:var(--radius);padding:2rem;border:1px solid var(--border);box-shadow:var(--shadow);}
+.form-group{margin-bottom:1.25rem;}
+.form-group label{display:block;font-size:0.88rem;font-weight:600;color:var(--text-muted);margin-bottom:0.4rem;}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:0.75rem 1rem;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text);transition:border-color 0.2s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--primary);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.btn-submit{width:100%;padding:0.9rem;background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:white;border-radius:var(--radius-sm);font-size:1rem;font-weight:700;transition:all 0.2s;}
+.btn-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,184,148,0.35);}
+.btn-submit:disabled{opacity:0.7;cursor:not-allowed;}
+.btn-danger-submit{background:linear-gradient(135deg,var(--danger),#dc2626);}
+
+/* ════════════════════════════════
+   DISCLAIMER
+════════════════════════════════ */
+.disclaimer{background:#fffbeb;border:2px solid #fde68a;border-radius:var(--radius-sm);padding:1rem 1.25rem;margin-top:2rem;display:flex;align-items:flex-start;gap:10px;}
+[data-theme="dark"] .disclaimer{background:rgba(253,230,138,0.08);}
+.disclaimer .disc-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px;}
+.disclaimer p{font-size:0.88rem;color:#92400e;line-height:1.6;}
+[data-theme="dark"] .disclaimer p{color:#fde68a;}
+
+/* ════════════════════════════════
+   CHATBOT (RIGHT SIDE - WHITE)
+════════════════════════════════ */
+#chatbot-fab{
+  position:fixed;bottom:2rem;right:2rem;
+  width:62px;height:62px;border-radius:50%;
+  background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+  color:white;font-size:1.6rem;
+  box-shadow:0 8px 32px rgba(0,119,204,0.5);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border:none;z-index:500;transition:all 0.2s;
+}
+#chatbot-fab:hover{transform:scale(1.08);}
+.chat-notif{
+  position:absolute;top:-4px;right:-4px;
+  width:18px;height:18px;background:var(--danger);
+  border-radius:50%;font-size:0.68rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  color:white;border:2px solid white;
+}
+#chatbot-window{
+  position:fixed;bottom:6rem;right:2rem;
+  width:380px;height:560px;
+  background:#ffffff;border-radius:20px;
+  border:1px solid #e0e8f0;
+  box-shadow:0 24px 80px rgba(0,0,0,0.18);
+  z-index:499;display:none;flex-direction:column;
+  overflow:hidden;
+}
+#chatbot-window.open{display:flex;animation:chatIn 0.25s ease;}
+@keyframes chatIn{from{transform:scale(0.9) translateY(20px);opacity:0;}to{transform:scale(1) translateY(0);opacity:1;}}
+.chat-header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:white;padding:1rem 1.25rem;display:flex;align-items:center;gap:12px;}
+.chat-avatar{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;}
+.chat-header-info .chat-name{font-weight:700;font-size:0.95rem;}
+.chat-header-info .chat-status{font-size:0.78rem;opacity:0.85;display:flex;align-items:center;gap:4px;}
+.status-dot{width:6px;height:6px;background:#4ade80;border-radius:50%;display:inline-block;}
+.chat-close{margin-left:auto;background:rgba(255,255,255,0.2);color:white;width:30px;height:30px;border-radius:50%;font-size:1.1rem;display:flex;align-items:center;justify-content:center;}
+.chat-messages{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;background:#f8fafc;}
+.chat-msg{display:flex;gap:8px;align-items:flex-end;animation:msgIn 0.2s ease;}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.chat-msg.user{flex-direction:row-reverse;}
+.chat-bubble{max-width:75%;padding:0.65rem 0.9rem;border-radius:16px;font-size:0.88rem;line-height:1.5;}
+.chat-msg.bot .chat-bubble{background:#e8f4fd;color:#1a2332;border-bottom-left-radius:4px;}
+.chat-msg.user .chat-bubble{background:var(--primary);color:white;border-bottom-right-radius:4px;}
+.chat-msg-icon{width:28px;height:28px;border-radius:50%;background:#e8f4fd;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;}
+/* White chat input area */
+.chat-input-area{padding:0.75rem;border-top:1px solid #e0e8f0;background:#ffffff;}
+.chat-input-row{display:flex;align-items:center;gap:8px;background:#f0f6ff;border:1.5px solid #dde8f5;border-radius:12px;padding:0.4rem 0.5rem;}
+.chat-input-row input{flex:1;background:none;border:none;color:#1a2332;font-size:0.88rem;padding:0.3rem 0.25rem;}
+.chat-input-row input:focus{outline:none;}
+.chat-plus-btn{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--primary);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;cursor:pointer;border:none;flex-shrink:0;
+  transition:all 0.2s;
+}
+.chat-plus-btn:hover{background:var(--primary-dark);transform:rotate(45deg);}
+.chat-attach-popup{
+  position:absolute;bottom:calc(100% + 10px);right:0;
+  background:#ffffff;border:1px solid #dde8f5;
+  border-radius:14px;padding:0.75rem;
+  box-shadow:0 12px 40px rgba(0,0,0,0.15);
+  z-index:60;display:none;
+}
+.chat-attach-popup.open{display:block;animation:dropIn 0.2s ease;}
+.chat-attach-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;min-width:220px;}
+.chat-attach-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:0.6rem;border-radius:10px;
+  background:#f0f6ff;border:1px solid #dde8f5;
+  cursor:pointer;transition:all 0.2s;font-size:0.78rem;color:#6b7280;
+  font-weight:500;
+}
+.chat-attach-item:hover{background:#e8f4fd;border-color:var(--primary);color:var(--primary);}
+.chat-attach-item .cai-icon{font-size:1.4rem;}
+.chat-send{
+  background:var(--primary);color:white;
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.95rem;flex-shrink:0;transition:all 0.2s;
+}
+.chat-send:hover{background:var(--primary-dark);}
+.chat-input-wrap{position:relative;flex:1;}
+
+/* ════════════════════════════════
+   MODAL
+════════════════════════════════ */
+.modal-overlay{position:fixed;inset:0;z-index:800;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1rem;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--surface);border-radius:var(--radius);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,0.3);animation:slideUp 0.3s ease;}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal-header{padding:1.5rem 1.5rem 0;display:flex;align-items:center;justify-content:space-between;}
+.modal-header h3{font-family:var(--font);font-size:1.3rem;font-weight:800;}
+.modal-close{background:var(--surface2);border:1px solid var(--border);color:var(--text-muted);width:34px;height:34px;border-radius:50%;font-size:1.1rem;display:flex;align-items:center;justify-content:center;}
+.modal-body{padding:1.5rem;}
+
+/* ════════════════════════════════
+   TOAST
+════════════════════════════════ */
+#toast-container{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);z-index:1000;display:flex;flex-direction:column;gap:0.75rem;align-items:center;}
+.toast{background:var(--surface);border-radius:var(--radius-sm);padding:1rem 1.25rem;border:1px solid var(--border);box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:12px;min-width:300px;max-width:380px;animation:toastIn 0.3s ease;}
+@keyframes toastIn{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.toast.removing{animation:toastOut 0.3s ease forwards;}
+@keyframes toastOut{to{transform:translateY(20px);opacity:0;}}
+.toast-icon{font-size:1.4rem;flex-shrink:0;}
+.toast-body .toast-title{font-weight:700;font-size:0.9rem;}
+.toast-body .toast-msg{font-size:0.82rem;color:var(--text-muted);}
+.toast-close{margin-left:auto;background:none;color:var(--text-muted);font-size:1.1rem;padding:4px;flex-shrink:0;}
+
+/* ════════════════════════════════
+   FOOTER
+════════════════════════════════ */
+footer{background:var(--surface);border-top:1px solid var(--border);padding:2.5rem 1.5rem 1.5rem;}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:2rem;}
+.footer-brand h3{font-family:var(--font);font-size:1.2rem;font-weight:800;color:var(--primary);margin-bottom:0.75rem;}
+.footer-brand p{color:var(--text-muted);font-size:0.9rem;line-height:1.7;}
+.footer-col h4{font-family:var(--font);font-size:0.9rem;font-weight:700;margin-bottom:1rem;color:var(--text);}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5rem;}
+.footer-col ul a{color:var(--text-muted);font-size:0.88rem;transition:color 0.2s;}
+.footer-col ul a:hover{color:var(--primary);}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid var(--border);padding-top:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{color:var(--text-muted);font-size:0.85rem;}
+.footer-badges{display:flex;gap:0.75rem;}
+.footer-badge{padding:0.25rem 0.75rem;border-radius:50px;font-size:0.78rem;font-weight:600;border:1px solid var(--border);color:var(--text-muted);}
+
+/* ════════════════════════════════
+   RESPONSIVE
+════════════════════════════════ */
+@media(max-width:900px){
+  .hero-inner,.triage-container,.tele-container,.emergency-content,.about-grid,.contact-grid{grid-template-columns:1fr;}
+  .hero-visual{display:none;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .nav-links{display:none;}
+  .dashboard-grid{grid-template-columns:1fr;}
+  .auth-left{display:none;}
+}
+@media(max-width:600px){
+  section{padding:3rem 1rem;}
+  .footer-inner{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  #chatbot-window{width:calc(100vw - 2rem);right:1rem;}
+}
+/* Mobile nav */
+.mobile-nav{display:none;position:fixed;top:var(--nav-height);left:0;right:0;bottom:0;background:var(--surface);z-index:99;padding:1.5rem;flex-direction:column;gap:0.5rem;border-top:1px solid var(--border);}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{padding:0.85rem 1rem;border-radius:var(--radius-sm);font-size:1rem;font-weight:500;color:var(--text);transition:background 0.2s;}
+.mobile-nav a:hover{background:var(--primary-light);color:var(--primary);}
+/* misc */
+.text-muted{color:var(--text-muted);font-size:0.88rem;}
+.mt-1{margin-top:0.5rem;}
+.text-center{text-align:center;}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     AUTH PAGE
+════════════════════════════════ -->
+<div id="auth-page">
+  <div class="auth-left">
+    <div class="auth-left-content">
+      <div class="auth-brand"><span>⚕️</span> Healthy Life Clinic</div>
+      <p class="auth-tagline">AI-powered healthcare bridging the urban–rural gap. Quality care, wherever you are.</p>
+      <div class="auth-features">
+        <div class="auth-feat"><span class="feat-icon">🧠</span><span class="feat-text">AI Symptom Analysis</span></div>
+        <div class="auth-feat"><span class="feat-icon">📞</span><span class="feat-text">Telemedicine Consultations</span></div>
+        <div class="auth-feat"><span class="feat-icon">💉</span><span class="feat-text">Vaccination Tracking</span></div>
+        <div class="auth-feat"><span class="feat-icon">🔒</span><span class="feat-text">HIPAA Compliant & Secure</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="auth-right">
+    <div class="auth-box">
+      <h2>Welcome Back 👋</h2>
+      <p class="auth-sub">Sign in to access your healthcare dashboard</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="switchAuth('login')">Sign In</button>
+        <button class="auth-tab" onclick="switchAuth('signup')">Create Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="auth-form active" id="login-form">
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap">
+            <input type="email" id="login-email" placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input type="password" id="login-password" placeholder="Enter your password"/>
+            <button class="eye-btn" onclick="togglePass('login-password',this)" type="button">👁️</button>
+          </div>
+        </div>
+        <button class="btn-auth" onclick="doLogin()">Sign In →</button>
+        <p class="auth-switch">Don't have an account? <a onclick="switchAuth('signup')">Create one free</a></p>
+      </div>
+
+      <!-- SIGNUP FORM -->
+      <div class="auth-form" id="signup-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <div class="input-wrap"><input type="text" id="signup-fname" placeholder="First Name"/></div>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <div class="input-wrap"><input type="text" id="signup-lname" placeholder="Last Name"/></div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-wrap"><input type="email" id="signup-email" placeholder="your@email.com"/></div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <div class="input-wrap"><input type="tel" id="signup-phone" placeholder="+91 98765 43210"/></div>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-wrap">
+            <input type="password" id="signup-password" placeholder="Create a strong password"/>
+            <button class="eye-btn" onclick="togglePass('signup-password',this)" type="button">👁️</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-wrap">
+            <input type="password" id="signup-confirm" placeholder="Confirm your password"/>
+            <button class="eye-btn" onclick="togglePass('signup-confirm',this)" type="button">👁️</button>
+          </div>
+        </div>
+        <button class="btn-auth" onclick="doSignup()">Create Account →</button>
+        <p class="auth-switch">Already have an account? <a onclick="switchAuth('login')">Sign in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     MAIN CONTENT (after login)
+════════════════════════════════ -->
+<div id="main-content">
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">⚕️ Healthy Life Clinic</div>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home" class="active" data-i18n="nav_home">Home</a></li>
+      <li><a href="#dashboard" data-i18n="nav_dashboard">Dashboard</a></li>
+      <li><a href="#services" data-i18n="nav_services">Services</a></li>
+      <li><a href="#ai-check" data-i18n="nav_ai">AI Check</a></li>
+      <li><a href="#telemedicine" data-i18n="nav_tele">Telemedicine</a></li>
+      <li><a href="#checkups" data-i18n="nav_checkups">Checkups</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <!-- Theme Toggle -->
+      <div class="toggle-track" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+        <div class="toggle-thumb" id="theme-thumb">☀️</div>
+      </div>
+
+      <!-- Profile dropdown -->
+      <div class="nav-profile" id="nav-profile" onclick="toggleProfileDropdown()">
+        <div class="nav-avatar" id="nav-avatar-img">P</div>
+        <span class="nav-profile-name" id="nav-profile-name">Patient</span>
+        <span>▾</span>
+        <div class="nav-dropdown" id="profile-dropdown">
+          <div class="dropdown-item" onclick="scrollToSection('dashboard')">📊 My Dashboard</div>
+          <div class="dropdown-item" onclick="openModal('appointment-modal')">📅 Book Appointment</div>
+          <div class="dropdown-item" onclick="scrollToSection('checkups')">🔬 My Checkups</div>
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-item" onclick="doLogout()">🚪 Sign Out</div>
+        </div>
+      </div>
+
+      <!-- Three-bar right menu -->
+      <div class="three-bar-btn" onclick="toggleSidebar()" title="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobile-nav">
+  <a href="#home" onclick="closeMobileNav()">🏠 Home</a>
+  <a href="#dashboard" onclick="closeMobileNav()">📊 Dashboard</a>
+  <a href="#services" onclick="closeMobileNav()">🩺 Services</a>
+  <a href="#ai-check" onclick="closeMobileNav()">🧠 AI Check</a>
+  <a href="#telemedicine" onclick="closeMobileNav()">📞 Telemedicine</a>
+  <a href="#checkups" onclick="closeMobileNav()">🔬 Checkups</a>
+  <a href="#vaccination" onclick="closeMobileNav()">💉 Vaccination</a>
+  <a href="#contact" onclick="closeMobileNav()">📋 Contact</a>
+</div>
+
+<!-- Sidebar Panel (Three-bar) -->
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+<div class="sidebar-panel" id="sidebar-panel">
+  <div class="sidebar-header">
+    <h3>⚙️ Quick Access</h3>
+    <button class="sidebar-close" onclick="closeSidebar()">✕</button>
+  </div>
+  <div class="sidebar-body">
+    <!-- Language -->
+    <div class="sidebar-section">
+      <h4>🌐 Language / भाषा / భాష</h4>
+      <div class="lang-grid">
+        <div class="lang-card active" id="lang-en" onclick="setLanguage('en')"><span class="lang-flag">🇬🇧</span>English</div>
+        <div class="lang-card" id="lang-te" onclick="setLanguage('te')"><span class="lang-flag">🇮🇳</span>తెలుగు</div>
+        <div class="lang-card" id="lang-hi" onclick="setLanguage('hi')"><span class="lang-flag">🇮🇳</span>हिंदी</div>
+        <div class="lang-card" id="lang-ta" onclick="setLanguage('ta')"><span class="lang-flag">🇮🇳</span>தமிழ்</div>
+        <div class="lang-card" id="lang-kn" onclick="setLanguage('kn')"><span class="lang-flag">🇮🇳</span>ಕನ್ನಡ</div>
+        <div class="lang-card" id="lang-ml" onclick="setLanguage('ml')"><span class="lang-flag">🇮🇳</span>മലയാളം</div>
+      </div>
+    </div>
+    <!-- Quick Links -->
+    <div class="sidebar-section">
+      <h4>⚡ Quick Services</h4>
+      <div class="sidebar-item" onclick="scrollToSection('vaccination');closeSidebar()"><span class="si-icon">💉</span><span class="si-text" data-i18n="nav_vaccination">Vaccination</span></div>
+      <div class="sidebar-item" onclick="scrollToSection('telemedicine');closeSidebar()"><span class="si-icon">📞</span><span class="si-text" data-i18n="nav_tele">Telemedicine</span></div>
+      <div class="sidebar-item" onclick="scrollToSection('ai-check');closeSidebar()"><span class="si-icon">🧠</span><span class="si-text" data-i18n="nav_ai">AI Checkup</span></div>
+      <div class="sidebar-item" onclick="scrollToSection('checkups');closeSidebar()"><span class="si-icon">🔬</span><span class="si-text">Lab Tests</span></div>
+      <div class="sidebar-item" onclick="openModal('appointment-modal');closeSidebar()"><span class="si-icon">📅</span><span class="si-text">Book Appointment</span></div>
+      <div class="sidebar-item" onclick="scrollToSection('emergency');closeSidebar()"><span class="si-icon">🚑</span><span class="si-text">Emergency</span></div>
+    </div>
+    <!-- Settings -->
+    <div class="sidebar-section">
+      <h4>⚙️ Settings</h4>
+      <div class="sidebar-item" onclick="toggleTheme()"><span class="si-icon">🌓</span><span class="si-text">Toggle Dark/Light Mode</span></div>
+      <div class="sidebar-item" onclick="doLogout()"><span class="si-icon">🚪</span><span class="si-text">Sign Out</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag">🌾 <span data-i18n="hero_tag">Bridging the Urban–Rural Healthcare Gap</span></div>
+      <h1 data-i18n="hero_h1">Your Health,<br/><span>Our Priority.</span><br/>Everywhere.</h1>
+      <p data-i18n="hero_p">Smart AI-powered healthcare triage that helps rural communities access specialist care, avoid unnecessary travel, and get the right treatment — faster.</p>
+      <div class="hero-btns">
+        <button class="btn-hero-primary" onclick="scrollToSection('ai-check')" data-i18n="hero_btn1">🧠 Check Symptoms Now</button>
+        <button class="btn-hero-secondary" onclick="openModal('appointment-modal')" data-i18n="hero_btn2">📅 Book Appointment</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num" id="stat-triage">312</div><div class="lbl" data-i18n="stat1">AI Screenings</div></div>
+        <div class="hero-stat"><div class="num" id="stat-apts">142</div><div class="lbl" data-i18n="stat2">Appointments</div></div>
+        <div class="hero-stat"><div class="num" id="stat-rural">198</div><div class="lbl" data-i18n="stat3">Travel Hours Saved</div></div>
+        <div class="hero-stat"><div class="num" id="stat-tele">89</div><div class="lbl" data-i18n="stat4">Teleconsults</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-float">
+        <div class="icon">🏥</div>
+        <h3 data-i18n="float_h">AI Health Assistant</h3>
+        <p data-i18n="float_p">Enter your symptoms and get instant risk assessment and smart referral guidance.</p>
+        <div class="hero-badges"><span class="hero-badge">✅ Fast</span><span class="hero-badge">🔒 Secure</span><span class="hero-badge">🌐 Multilingual</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">📊 <span data-i18n="dash_tag">My Dashboard</span></div>
+      <h2 data-i18n="dash_h">Your Health Overview</h2>
+      <p data-i18n="dash_p">Manage your appointments, checkups, and health records in one place.</p>
+    </div>
+    <div class="dashboard-grid">
+      <!-- Profile Card -->
+      <div class="profile-card">
+        <div class="profile-photo-wrap">
+          <div class="profile-photo" id="dash-avatar">
+            <span id="dash-avatar-letter">P</span>
+            <img id="dash-avatar-img" src="" alt="" style="display:none"/>
+          </div>
+          <label class="profile-photo-upload" for="photo-upload" title="Change Photo">📷</label>
+          <input type="file" id="photo-upload" accept="image/*" hidden onchange="updateProfilePhoto(this)"/>
+        </div>
+        <div class="profile-name-big" id="dash-name">Patient Name</div>
+        <div class="profile-email" id="dash-email">patient@email.com</div>
+        <div class="profile-badge">✅ Verified Patient</div>
+        <div class="profile-stats">
+          <div class="ps-item"><div class="ps-num" id="ps-apts">3</div><div class="ps-lbl" data-i18n="ps_apt">Appointments</div></div>
+          <div class="ps-item"><div class="ps-num" id="ps-chk">2</div><div class="ps-lbl" data-i18n="ps_chk">Checkups</div></div>
+          <div class="ps-item"><div class="ps-num" id="ps-vac">1</div><div class="ps-lbl" data-i18n="ps_vac">Vaccines</div></div>
+          <div class="ps-item"><div class="ps-num" id="ps-tele">1</div><div class="ps-lbl" data-i18n="ps_tele">Teleconsults</div></div>
+        </div>
+      </div>
+
+      <!-- Dashboard Right -->
+      <div class="dashboard-right">
+        <!-- Appointments -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>📅 <span data-i18n="apt_h">Recent Appointments</span></h3>
+            <span class="see-all" onclick="openModal('appointment-modal')" data-i18n="see_all">+ Book New</span>
+          </div>
+          <div class="apt-list" id="apt-list">
+            <div class="apt-item">
+              <div class="apt-icon">🩺</div>
+              <div class="apt-info">
+                <div class="apt-type">General Consultation</div>
+                <div class="apt-date">📅 Feb 28, 2026 · 10:00 AM</div>
+              </div>
+              <span class="apt-status status-confirmed">Confirmed</span>
+            </div>
+            <div class="apt-item">
+              <div class="apt-icon">🔬</div>
+              <div class="apt-info">
+                <div class="apt-type">Blood Sugar Test</div>
+                <div class="apt-date">📅 Mar 5, 2026 · 9:00 AM</div>
+              </div>
+              <span class="apt-status status-pending">Pending</span>
+            </div>
+            <div class="apt-item">
+              <div class="apt-icon">📞</div>
+              <div class="apt-info">
+                <div class="apt-type">Telemedicine — Cardiologist</div>
+                <div class="apt-date">📅 Feb 20, 2026 · 3:00 PM</div>
+              </div>
+              <span class="apt-status status-completed">Completed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkup details -->
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>🔬 <span data-i18n="chk_h">Recent Checkup Results</span></h3>
+            <span class="see-all" onclick="scrollToSection('checkups')" data-i18n="book_chk">Book Checkup</span>
+          </div>
+          <div class="apt-list">
+            <div class="apt-item">
+              <div class="apt-icon">❤️</div>
+              <div class="apt-info">
+                <div class="apt-type">Blood Pressure Test</div>
+                <div class="apt-date">📅 Feb 15, 2026 · Result: 120/80 mmHg (Normal)</div>
+              </div>
+              <span class="apt-status status-confirmed">Normal</span>
+            </div>
+            <div class="apt-item">
+              <div class="apt-icon">🩸</div>
+              <div class="apt-info">
+                <div class="apt-type">Blood Sugar (Fasting)</div>
+                <div class="apt-date">📅 Feb 10, 2026 · Result: 95 mg/dL (Normal)</div>
+              </div>
+              <span class="apt-status status-confirmed">Normal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">🩺 <span data-i18n="srv_tag">Our Services</span></div>
+      <h2 data-i18n="srv_h">Comprehensive Healthcare Services</h2>
+      <p data-i18n="srv_p">From AI screening to emergency care — specialist-level care at your doorstep.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" onclick="scrollToSection('checkups')"><div class="service-icon">🔬</div><h3 data-i18n="s1">Health Checkups</h3><p data-i18n="s1d">Blood pressure, sugar, thyroid, ECG and complete blood panel tests with digital reports.</p><span class="service-link" data-i18n="s1l">Book Now →</span></div>
+      <div class="service-card" onclick="scrollToSection('vaccination')"><div class="service-icon">💉</div><h3 data-i18n="s2">Vaccination</h3><p data-i18n="s2d">Polio, TT, COVID-19, Dengue and more with dose tracking and digital certificates.</p><span class="service-link" data-i18n="s2l">View Vaccines →</span></div>
+      <div class="service-card" onclick="scrollToSection('emergency')"><div class="service-icon">🚑</div><h3 data-i18n="s3">Emergency Care</h3><p data-i18n="s3d">24/7 emergency services with ambulance dispatch, priority booking and instant response.</p><span class="service-link">Call 108 →</span></div>
+      <div class="service-card" onclick="scrollToSection('ai-check')"><div class="service-icon">🧠</div><h3 data-i18n="s4">AI Screening</h3><p data-i18n="s4d">Enter your symptoms and receive instant risk assessment with smart referral to right care.</p><span class="service-link" data-i18n="s4l">Try Now →</span></div>
+      <div class="service-card" onclick="scrollToSection('telemedicine')"><div class="service-icon">📞</div><h3 data-i18n="s5">Telemedicine</h3><p data-i18n="s5d">Connect with specialist doctors via video/phone without traveling to the city.</p><span class="service-link" data-i18n="s5l">Request Call →</span></div>
+      <div class="service-card" onclick="openModal('appointment-modal')"><div class="service-icon">📅</div><h3 data-i18n="s6">Appointments</h3><p data-i18n="s6d">Book, reschedule and track your appointments — all from your phone.</p><span class="service-link" data-i18n="s6l">Book Appointment →</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- AI TRIAGE -->
+<section id="ai-check">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">🧠 <span data-i18n="ai_tag">AI Triage</span></div>
+      <h2 data-i18n="ai_h">Smart Symptom Checker</h2>
+      <p data-i18n="ai_p">AI pre-screening helps rural patients avoid unnecessary hospital travel and reach the right care faster.</p>
+    </div>
+    <div class="triage-container">
+      <div class="triage-form-card">
+        <h3 data-i18n="ai_form_h">Describe Your Symptoms</h3>
+        <p class="sub" data-i18n="ai_form_p">Type your symptoms in detail for accurate analysis</p>
+        <div class="location-bar" onclick="refreshLocation()">📍 <span id="location-text">Anantapur, Andhra Pradesh</span></div>
+        <textarea id="symptom-input" placeholder="e.g. I have been having chest pain and difficulty breathing for the past 2 hours...&#10;&#10;You can type in English, Telugu, Hindi, Tamil or Kannada"></textarea>
+
+        <!-- Plus attachment row -->
+        <div class="attach-row" style="position:relative;">
+          <button class="plus-btn" onclick="toggleAttachOptions()" title="Attach files">+</button>
+          <span class="attach-label" data-i18n="attach_lbl">Add attachment, voice or camera</span>
+          <div class="attach-options" id="attach-options">
+            <div class="attach-opt" onclick="toggleMic()">🎤 Voice Input</div>
+            <div class="attach-opt" onclick="openCamera()">📷 Camera</div>
+            <div class="attach-opt" onclick="document.getElementById('img-upload').click()">🖼️ Image</div>
+            <div class="attach-opt" onclick="document.getElementById('doc-upload').click()">📄 Document</div>
+            <div class="attach-opt" onclick="document.getElementById('file-upload').click()">📁 File</div>
+          </div>
+          <input type="file" id="img-upload" accept="image/*" hidden onchange="handleFileUpload(this,'image')"/>
+          <input type="file" id="doc-upload" accept=".pdf,.doc,.docx" hidden onchange="handleFileUpload(this,'doc')"/>
+          <input type="file" id="file-upload" hidden onchange="handleFileUpload(this,'file')"/>
+        </div>
+
+        <div class="quick-symptoms">
+          <span class="quick-sym" onclick="addSymptom('chest pain')">💔 Chest Pain</span>
+          <span class="quick-sym" onclick="addSymptom('fever')">🌡️ Fever</span>
+          <span class="quick-sym" onclick="addSymptom('cough')">😤 Cough</span>
+          <span class="quick-sym" onclick="addSymptom('headache')">🤕 Headache</span>
+          <span class="quick-sym" onclick="addSymptom('dizziness')">😵 Dizziness</span>
+          <span class="quick-sym" onclick="addSymptom('difficulty breathing')">😮‍💨 Breathing</span>
+          <span class="quick-sym" onclick="addSymptom('vomiting')">🤢 Vomiting</span>
+          <span class="quick-sym" onclick="addSymptom('body ache')">😓 Body Ache</span>
+        </div>
+        <button class="btn-analyze" id="analyze-btn" onclick="analyzeSymptoms()">
+          <div class="spinner" id="analyze-spinner"></div>
+          <span id="analyze-text" data-i18n="analyze_btn">🔍 Analyze Symptoms</span>
+        </button>
+        <p class="text-muted mt-1 text-center" data-i18n="analyze_note">Analysis takes 2–3 seconds • Free • No signup</p>
+      </div>
+      <div class="result-panel" id="result-panel">
+        <div class="result-empty" id="result-empty">
+          <div class="big-icon">🩺</div>
+          <p data-i18n="result_empty">Your AI symptom analysis<br/>will appear here</p>
+        </div>
+        <div class="result-content" id="result-content">
+          <div id="risk-badge" class="risk-badge"></div>
+          <div class="result-info"><div class="label" data-i18n="condition_lbl">Possible Condition</div><div class="value" id="result-condition"></div></div>
+          <div class="result-info"><div class="label" data-i18n="rec_lbl">Recommended Action</div><div class="value" id="result-recommendation"></div></div>
+          <div id="referral-card" class="referral-card"></div>
+          <div class="impact-bar"><div class="impact-title">🌾 Rural Health Impact</div><div class="impact-text" id="impact-text"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="referral-section" id="referral-section">
+      <div class="section-header" style="margin-bottom:1.5rem"><div class="section-tag">⭐ Smart Referral</div><h2>Your Recommended Next Step</h2></div>
+      <div id="referral-action-area"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHECKUPS -->
+<section id="checkups">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">🔬 <span data-i18n="chk_tag">Checkups</span></div>
+      <h2 data-i18n="chk_title">Book a Health Checkup</h2>
+      <p data-i18n="chk_sub">Comprehensive diagnostic tests with digital report delivery.</p>
+    </div>
+    <div class="checkups-grid">
+      <div class="checkup-item" onclick="selectCheckup(this,'Blood Pressure Test')"><div class="ci-icon">❤️</div><div class="ci-name" data-i18n="c1">Blood Pressure Test</div></div>
+      <div class="checkup-item" onclick="selectCheckup(this,'Blood Sugar Test')"><div class="ci-icon">🩸</div><div class="ci-name" data-i18n="c2">Blood Sugar Test</div></div>
+      <div class="checkup-item" onclick="selectCheckup(this,'Complete Blood Test')"><div class="ci-icon">🧪</div><div class="ci-name" data-i18n="c3">Complete Blood Test</div></div>
+      <div class="checkup-item" onclick="selectCheckup(this,'Thyroid Test')"><div class="ci-icon">🦋</div><div class="ci-name" data-i18n="c4">Thyroid Test</div></div>
+      <div class="checkup-item" onclick="selectCheckup(this,'ECG')"><div class="ci-icon">📈</div><div class="ci-name">ECG</div></div>
+      <div class="checkup-item" onclick="selectCheckup(this,'General Health Checkup')"><div class="ci-icon">🏥</div><div class="ci-name" data-i18n="c6">General Health Checkup</div></div>
+    </div>
+    <div class="form-card">
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="f_name">Patient Name *</label><input type="text" id="chk-name" placeholder="Full Name"/></div>
+        <div class="form-group"><label data-i18n="f_age">Age *</label><input type="number" id="chk-age" placeholder="Age"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="f_gender">Gender</label><select id="chk-gender"><option>Male</option><option>Female</option><option>Other</option></select></div>
+        <div class="form-group"><label data-i18n="f_phone">Phone *</label><input type="tel" id="chk-phone" placeholder="Phone Number"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="f_email">Email</label><input type="email" id="chk-email" placeholder="Email"/></div>
+        <div class="form-group"><label data-i18n="f_date">Preferred Date *</label><input type="date" id="chk-date"/></div>
+      </div>
+      <div class="form-group"><label>Selected Test</label><input type="text" id="chk-test" placeholder="Click a test above to select" readonly/></div>
+      <button class="btn-submit" onclick="bookCheckup()">📅 <span data-i18n="btn_chk">Book Checkup Appointment</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- VACCINATION -->
+<section id="vaccination">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">💉 <span data-i18n="vac_tag">Vaccination</span></div>
+      <h2 data-i18n="vac_h">Schedule Your Vaccination</h2>
+      <p data-i18n="vac_p">Track doses, get reminders and receive your digital vaccination certificate.</p>
+    </div>
+    <div class="vaccine-grid">
+      <div class="vaccine-card" onclick="selectVaccine(this,'Polio')"><div class="vc-icon">💊</div><div class="vc-name">Polio</div></div>
+      <div class="vaccine-card" onclick="selectVaccine(this,'TT (Tetanus Toxoid)')"><div class="vc-icon">🩹</div><div class="vc-name">TT (Tetanus)</div></div>
+      <div class="vaccine-card" onclick="selectVaccine(this,'COVID-19')"><div class="vc-icon">🦠</div><div class="vc-name">COVID-19</div></div>
+      <div class="vaccine-card" onclick="selectVaccine(this,'Dengue Vaccine')"><div class="vc-icon">🦟</div><div class="vc-name">Dengue</div></div>
+      <div class="vaccine-card" onclick="selectVaccine(this,'Chikungunya Vaccine')"><div class="vc-icon">🦟</div><div class="vc-name">Chikungunya</div></div>
+    </div>
+    <div class="dose-selector">
+      <button class="dose-btn active" onclick="selectDose(this,'1st Dose')" data-i18n="d1">1st Dose</button>
+      <button class="dose-btn" onclick="selectDose(this,'2nd Dose')" data-i18n="d2">2nd Dose</button>
+      <button class="dose-btn" onclick="selectDose(this,'Booster')" data-i18n="d3">Booster</button>
+    </div>
+    <div class="form-card">
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="f_name">Patient Name *</label><input type="text" id="vac-name" placeholder="Full Name"/></div>
+        <div class="form-group"><label data-i18n="f_phone">Phone *</label><input type="tel" id="vac-phone" placeholder="Phone Number"/></div>
+      </div>
+      <div class="form-group"><label>Selected Vaccine</label><input type="text" id="vac-vaccine" placeholder="Click vaccine above to select" readonly/></div>
+      <button class="btn-submit" style="background:linear-gradient(135deg,var(--accent),var(--accent-dark))" onclick="bookVaccination()">💉 <span data-i18n="btn_vac">Schedule Vaccination</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- TELEMEDICINE -->
+<section id="telemedicine">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">📞 <span data-i18n="tele_tag">Telemedicine</span></div>
+      <h2 data-i18n="tele_h">Request Doctor Call</h2>
+      <p data-i18n="tele_p">Connect with specialist doctors — no travel required.</p>
+    </div>
+    <div class="tele-container">
+      <div class="tele-info">
+        <h3 data-i18n="tele_info_h">Specialist Care<br/>From Your Village</h3>
+        <p data-i18n="tele_info_p">Our telemedicine service connects rural patients directly with city specialists via phone and video — reducing the need for expensive, time-consuming travel to urban hospitals.</p>
+        <div class="tele-features">
+          <div class="tele-feat"><div class="feat-icon">⏱️</div><div class="feat-text" data-i18n="tf1">Average wait time: 30 minutes or less</div></div>
+          <div class="tele-feat"><div class="feat-icon">👨‍⚕️</div><div class="feat-text" data-i18n="tf2">15+ specialist doctors available</div></div>
+          <div class="tele-feat"><div class="feat-icon">🌐</div><div class="feat-text" data-i18n="tf3">Available in Telugu, Hindi, Tamil, Kannada</div></div>
+          <div class="tele-feat"><div class="feat-icon">💰</div><div class="feat-text" data-i18n="tf4">Free for BPL card holders</div></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-group"><label data-i18n="f_name">Patient Name *</label><input type="text" id="tele-name" placeholder="Your full name"/></div>
+        <div class="form-group"><label data-i18n="f_phone">Phone Number *</label><input type="tel" id="tele-phone" placeholder="We'll call you on this number"/></div>
+        <div class="form-group"><label>Symptoms / Notes</label><textarea id="tele-symptoms" rows="3" style="width:100%;padding:.75rem;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text)"></textarea></div>
+        <button class="btn-submit" onclick="requestTelemedicine()">📞 <span data-i18n="btn_tele">Request Doctor Call</span></button>
+        <p class="text-muted text-center mt-1" data-i18n="tele_note">Our staff will call you within 30 minutes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY -->
+<section id="emergency">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">🚑 Emergency</div>
+      <h2 style="color:var(--danger)" data-i18n="emg_h">Emergency Care</h2>
+      <p data-i18n="emg_p">24/7 emergency services with instant response and ambulance dispatch.</p>
+    </div>
+    <div class="emergency-content">
+      <div class="emergency-info">
+        <h3>🚨 Emergency Services</h3>
+        <p data-i18n="emg_info">If you or someone around you has severe symptoms — call 108 immediately. Our emergency team will dispatch an ambulance to your GPS location and prepare the hospital.</p>
+        <div class="form-card">
+          <div class="form-group"><label data-i18n="f_name">Patient Name *</label><input type="text" id="emg-name" placeholder="Patient Name"/></div>
+          <div class="form-group"><label data-i18n="f_phone">Contact Number *</label><input type="tel" id="emg-phone" placeholder="Contact Number"/></div>
+          <div class="form-group"><label>Emergency Type *</label><select id="emg-type"><option>Cardiac Emergency</option><option>Accident / Trauma</option><option>Breathing Difficulty</option><option>Stroke Symptoms</option><option>Severe Bleeding</option><option>Unconscious Patient</option><option>Other</option></select></div>
+          <button class="btn-submit btn-danger-submit" onclick="requestEmergency()">🚑 Request Emergency Ambulance</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;align-items:center">
+        <div class="emergency-contact"><div class="ec-num">108</div><div class="ec-label">Ambulance Emergency Hotline</div></div>
+        <div class="emergency-contact" style="background:var(--primary)"><div class="ec-num">104</div><div class="ec-label">Health Helpline (Free)</div></div>
+        <div class="emergency-contact" style="background:#7c3aed"><div class="ec-num">1800</div><div class="ec-label">Toll-free Medical Advice</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-tag">🏥 About Us</div>
+        <h2 data-i18n="about_h">Closing the Urban–Rural Healthcare Gap</h2>
+        <p data-i18n="about_p1">Healthy Life Clinic was founded with a single mission: to ensure that every person — regardless of where they live — has access to quality healthcare. We combine AI-powered screening, telemedicine, and smart referral systems to reduce unnecessary hospital travel for rural communities.</p>
+        <p data-i18n="about_p2">Our platform addresses the critical challenge of too few specialists in rural areas, late disease detection, and urban hospital overcrowding by bringing smart triage and expert consultation directly to patients.</p>
+        <div class="disclaimer"><span class="disc-icon">⚠️</span><p><strong>Medical Disclaimer:</strong> This website does not provide medical advice. AI triage is for guidance only. Please consult a qualified healthcare professional for diagnosis and treatment.</p></div>
+      </div>
+      <div class="about-stats">
+        <div class="about-stat"><div class="num">98%</div><div class="lbl" data-i18n="as1">Patient Satisfaction</div></div>
+        <div class="about-stat"><div class="num">4.5h</div><div class="lbl" data-i18n="as2">Avg Travel Saved</div></div>
+        <div class="about-stat"><div class="num">15+</div><div class="lbl" data-i18n="as3">Specialist Doctors</div></div>
+        <div class="about-stat"><div class="num">24/7</div><div class="lbl" data-i18n="as4">Emergency Ready</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">📋 <span data-i18n="con_tag">Contact</span></div>
+      <h2 data-i18n="con_h">Get in Touch</h2>
+      <p data-i18n="con_p">We're here to help — 24 hours a day, 7 days a week.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3 data-i18n="con_reach">Reach Us</h3>
+        <p data-i18n="con_sub">Our team is available around the clock to answer your questions and support your healthcare journey.</p>
+        <div class="contact-items">
+          <div class="contact-item"><div class="ci-icon-wrap">📞</div><div><div class="ci-label" data-i18n="con_ph">Phone</div><div class="ci-value">+91 98765 43210</div></div></div>
+          <div class="contact-item"><div class="ci-icon-wrap">📧</div><div><div class="ci-label">Email</div><div class="ci-value">care@healthylifeclinic.in</div></div></div>
+          <div class="contact-item"><div class="ci-icon-wrap">📍</div><div><div class="ci-label" data-i18n="con_addr">Address</div><div class="ci-value">District Health Centre, Anantapur, AP</div></div></div>
+          <div class="contact-item"><div class="ci-icon-wrap">🕐</div><div><div class="ci-label" data-i18n="con_hrs">Emergency Hours</div><div class="ci-value">24 × 7 × 365</div></div></div>
+        </div>
+      </div>
+      <div class="form-card">
+        <div class="form-group"><label data-i18n="f_name">Your Name *</label><input type="text" id="contact-name" placeholder="Full Name"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Email *</label><input type="email" id="contact-email" placeholder="your@email.com"/></div>
+          <div class="form-group"><label data-i18n="f_phone">Phone</label><input type="tel" id="contact-phone" placeholder="Phone Number"/></div>
+        </div>
+        <div class="form-group"><label data-i18n="f_msg">Message *</label><textarea id="contact-message" rows="4" style="width:100%;padding:.75rem;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);color:var(--text)" placeholder="How can we help you?"></textarea></div>
+        <button class="btn-submit" onclick="sendContact()">📤 <span data-i18n="btn_contact">Send Message</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand"><h3>⚕️ Healthy Life Clinic</h3><p data-i18n="footer_p">Bridging the urban–rural healthcare gap through AI-powered triage, telemedicine, and smart referral systems.</p></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="#ai-check">AI Symptom Check</a></li><li><a href="#checkups">Health Checkups</a></li><li><a href="#vaccination">Vaccination</a></li><li><a href="#telemedicine">Telemedicine</a></li><li><a href="#emergency">Emergency Care</a></li></ul></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="#home">Home</a></li><li><a href="#dashboard">Dashboard</a></li><li><a href="#about">About Us</a></li><li><a href="#contact">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Emergency</h4><ul><li><a href="tel:108">🚑 108 Ambulance</a></li><li><a href="tel:104">🏥 104 Helpline</a></li><li><a href="#contact">📧 Email Us</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© <span id="current-year"></span> Healthy Life Clinic. All rights reserved.</p><div class="footer-badges"><span class="footer-badge">🔒 SSL Secured</span><span class="footer-badge">🛡️ HIPAA Compliant</span><span class="footer-badge">🌐 Multilingual</span></div></div>
+</footer>
+
+<!-- CHATBOT (right side, white) -->
+<button id="chatbot-fab" onclick="toggleChatbot()">💬<div class="chat-notif" id="chat-notif">1</div></button>
+<div id="chatbot-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🤖</div>
+    <div class="chat-header-info">
+      <div class="chat-name" data-i18n="bot_name">HealthBot AI</div>
+      <div class="chat-status"><span class="status-dot"></span> <span data-i18n="bot_status">Online • Responds instantly</span></div>
+    </div>
+    <button class="chat-close" onclick="toggleChatbot()">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-area" style="position:relative;">
+    <!-- Chat attach popup -->
+    <div class="chat-attach-popup" id="chat-attach-popup">
+      <div class="chat-attach-grid">
+        <div class="chat-attach-item" onclick="toggleMic()"><span class="cai-icon">🎤</span>Microphone</div>
+        <div class="chat-attach-item" onclick="openCameraChat()"><span class="cai-icon">📷</span>Camera</div>
+        <div class="chat-attach-item" onclick="document.getElementById('chat-img').click()"><span class="cai-icon">🖼️</span>Image</div>
+        <div class="chat-attach-item" onclick="document.getElementById('chat-doc').click()"><span class="cai-icon">📄</span>Document</div>
+        <div class="chat-attach-item" onclick="document.getElementById('chat-file').click()"><span class="cai-icon">📁</span>File</div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <button class="chat-plus-btn" onclick="toggleChatAttach()" title="Attach">+</button>
+      <input type="text" id="chat-input" placeholder="Ask a health question…" onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button class="chat-send" onclick="sendChat()">➤</button>
+    </div>
+    <input type="file" id="chat-img" accept="image/*" hidden onchange="handleChatFile(this,'image')"/>
+    <input type="file" id="chat-doc" accept=".pdf,.doc,.docx" hidden onchange="handleChatFile(this,'doc')"/>
+    <input type="file" id="chat-file" hidden onchange="handleChatFile(this,'file')"/>
+  </div>
+</div>
+
+</div><!-- end main-content -->
+
+<!-- APPOINTMENT MODAL -->
+<div class="modal-overlay" id="appointment-modal">
+  <div class="modal">
+    <div class="modal-header"><h3>📅 Book Appointment</h3><button class="modal-close" onclick="closeModal('appointment-modal')">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label data-i18n="f_name">Patient Name *</label><input type="text" id="apt-name" placeholder="Full Name"/></div>
+      <div class="form-row">
+        <div class="form-group"><label>Email *</label><input type="email" id="apt-email" placeholder="Email"/></div>
+        <div class="form-group"><label data-i18n="f_phone">Phone *</label><input type="tel" id="apt-phone" placeholder="Phone"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label data-i18n="f_date">Preferred Date *</label><input type="date" id="apt-date"/></div>
+        <div class="form-group"><label>Appointment Type</label><select id="apt-type"><option value="general">General Checkup</option><option value="specialist">Specialist Consult</option><option value="telemedicine">Telemedicine</option><option value="emergency">Emergency</option></select></div>
+      </div>
+      <button class="btn-submit" onclick="bookAppointment()">✅ Confirm Appointment</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script>
+/* ══════════════════════════
+   TRANSLATIONS (comprehensive)
+══════════════════════════ */
+const T = {
+  en:{
+    nav_home:"Home",nav_dashboard:"Dashboard",nav_services:"Services",nav_ai:"AI Check",
+    nav_tele:"Telemedicine",nav_checkups:"Checkups",nav_contact:"Contact",nav_vaccination:"Vaccination",
+    hero_tag:"Bridging the Urban–Rural Healthcare Gap",
+    hero_h1:"Your Health,<br/><span>Our Priority.</span><br/>Everywhere.",
+    hero_p:"Smart AI-powered healthcare triage that helps rural communities access specialist care.",
+    hero_btn1:"🧠 Check Symptoms Now",hero_btn2:"📅 Book Appointment",
+    stat1:"AI Screenings",stat2:"Appointments",stat3:"Travel Hours Saved",stat4:"Teleconsults",
+    float_h:"AI Health Assistant",float_p:"Enter your symptoms and get instant risk assessment.",
+    dash_tag:"My Dashboard",dash_h:"Your Health Overview",dash_p:"Manage your appointments, checkups, and health records.",
+    apt_h:"Recent Appointments",see_all:"+ Book New",chk_h:"Recent Checkup Results",book_chk:"Book Checkup",
+    ps_apt:"Appointments",ps_chk:"Checkups",ps_vac:"Vaccines",ps_tele:"Teleconsults",
+    srv_tag:"Our Services",srv_h:"Comprehensive Healthcare Services",srv_p:"From AI screening to emergency care.",
+    s1:"Health Checkups",s1d:"Blood pressure, sugar, thyroid, ECG and complete blood panel tests.",s1l:"Book Now →",
+    s2:"Vaccination",s2d:"Polio, TT, COVID-19, Dengue and more with dose tracking.",s2l:"View Vaccines →",
+    s3:"Emergency Care",s3d:"24/7 emergency services with ambulance dispatch.",
+    s4:"AI Screening",s4d:"Instant risk assessment with smart referral to right care.",s4l:"Try Now →",
+    s5:"Telemedicine",s5d:"Connect with specialists via video/phone without travel.",s5l:"Request Call →",
+    s6:"Appointments",s6d:"Book, reschedule and track your appointments.",s6l:"Book Appointment →",
+    ai_tag:"AI Triage",ai_h:"Smart Symptom Checker",ai_p:"AI pre-screening helps rural patients avoid unnecessary travel.",
+    ai_form_h:"Describe Your Symptoms",ai_form_p:"Type your symptoms in detail for accurate analysis",
+    attach_lbl:"Add attachment, voice or camera",
+    analyze_btn:"🔍 Analyze Symptoms",analyze_note:"Analysis takes 2–3 seconds • Free • No signup",
+    result_empty:"Your AI symptom analysis will appear here",
+    condition_lbl:"Possible Condition",rec_lbl:"Recommended Action",
+    chk_tag:"Checkups",chk_title:"Book a Health Checkup",chk_sub:"Comprehensive diagnostic tests with digital report delivery.",
+    c1:"Blood Pressure Test",c2:"Blood Sugar Test",c3:"Complete Blood Test",c4:"Thyroid Test",c6:"General Health Checkup",
+    vac_tag:"Vaccination",vac_h:"Schedule Your Vaccination",vac_p:"Track doses, get reminders and receive your digital certificate.",
+    d1:"1st Dose",d2:"2nd Dose",d3:"Booster",
+    tele_tag:"Telemedicine",tele_h:"Request Doctor Call",tele_p:"Connect with specialist doctors — no travel required.",
+    tele_info_h:"Specialist Care<br/>From Your Village",
+    tele_info_p:"Our telemedicine service connects rural patients directly with city specialists.",
+    tf1:"Average wait time: 30 minutes or less",tf2:"15+ specialist doctors available",
+    tf3:"Available in Telugu, Hindi, Tamil, Kannada",tf4:"Free for BPL card holders",
+    emg_h:"Emergency Care",emg_p:"24/7 emergency services with instant response.",
+    emg_info:"If severe symptoms — call 108 immediately. Ambulance dispatched to your GPS location.",
+    about_h:"Closing the Urban–Rural Healthcare Gap",
+    about_p1:"Healthy Life Clinic ensures every person has access to quality healthcare, regardless of location.",
+    about_p2:"We address the challenge of specialist shortages, late detection, and urban overcrowding.",
+    as1:"Patient Satisfaction",as2:"Avg Travel Saved",as3:"Specialist Doctors",as4:"Emergency Ready",
+    con_tag:"Contact",con_h:"Get in Touch",con_p:"We're here to help — 24 hours a day, 7 days a week.",
+    con_reach:"Reach Us",con_sub:"Our team is available around the clock.",con_ph:"Phone",con_addr:"Address",con_hrs:"Emergency Hours",
+    footer_p:"Bridging the urban–rural healthcare gap through AI-powered triage and telemedicine.",
+    bot_name:"HealthBot AI",bot_status:"Online • Responds instantly",
+    f_name:"Patient Name *",f_age:"Age *",f_gender:"Gender",f_phone:"Phone *",f_email:"Email",f_date:"Preferred Date *",f_msg:"Message *",
+    btn_chk:"Book Checkup Appointment",btn_vac:"Schedule Vaccination",btn_tele:"Request Doctor Call",btn_contact:"Send Message",
+  },
+  te:{
+    nav_home:"హోమ్",nav_dashboard:"డాష్‌బోర్డ్",nav_services:"సేవలు",nav_ai:"AI పరీక్ష",
+    nav_tele:"టెలిమెడిసిన్",nav_checkups:"చెకప్స్",nav_contact:"సంప్రదించండి",nav_vaccination:"టీకాలు",
+    hero_tag:"పట్టణ-గ్రామీణ ఆరోగ్య అంతరాన్ని తగ్గించడం",
+    hero_h1:"మీ ఆరోగ్యం,<br/><span>మా బాధ్యత.</span><br/>అన్నిచోట్లా.",
+    hero_p:"AI ఆధారిత ఆరోగ్య ట్రైయేజ్ — గ్రామీణ ప్రజలకు నిపుణుల సేవలు.",
+    hero_btn1:"🧠 లక్షణాలు తనిఖీ చేయండి",hero_btn2:"📅 అపాయింట్‌మెంట్ బుక్ చేయండి",
+    stat1:"AI స్క్రీనింగ్‌లు",stat2:"అపాయింట్‌మెంట్‌లు",stat3:"ప్రయాణ గంటలు ఆదా",stat4:"టెలికన్సల్ట్‌లు",
+    dash_tag:"నా డాష్‌బోర్డ్",dash_h:"మీ ఆరోగ్య అవలోకనం",dash_p:"మీ అపాయింట్‌మెంట్‌లు, చెకప్‌లు నిర్వహించండి.",
+    apt_h:"ఇటీవలి అపాయింట్‌మెంట్‌లు",see_all:"+ కొత్తది బుక్ చేయండి",chk_h:"ఇటీవలి చెకప్ ఫలితాలు",
+    ai_h:"స్మార్ట్ లక్షణ పరీక్షకుడు",analyze_btn:"🔍 లక్షణాలు విశ్లేషించు",
+    vac_h:"మీ టీకా షెడ్యూల్ చేయండి",chk_title:"హెల్త్ చెకప్ బుక్ చేయండి",
+    tele_h:"డాక్టర్ కాల్ అభ్యర్థించండి",
+    con_h:"సంప్రదించండి",con_p:"మేము 24 గంటలూ సహాయానికి ఉంటాం.",
+    bot_name:"హెల్త్‌బాట్ AI",bot_status:"ఆన్‌లైన్ • తక్షణ సమాధానం",
+    emg_h:"అత్యవసర సేవ",footer_p:"AI ట్రైయేజ్ మరియు టెలిమెడిసిన్ ద్వారా పట్టణ-గ్రామీణ అంతరాన్ని తగ్గించడం.",
+  },
+  hi:{
+    nav_home:"होम",nav_dashboard:"डैशबोर्ड",nav_services:"सेवाएं",nav_ai:"AI जांच",
+    nav_tele:"टेलीमेडिसिन",nav_checkups:"चेकअप",nav_contact:"संपर्क करें",nav_vaccination:"टीकाकरण",
+    hero_tag:"शहरी-ग्रामीण स्वास्थ्य अंतर को पाटना",
+    hero_h1:"आपका स्वास्थ्य,<br/><span>हमारी प्राथमिकता।</span><br/>हर जगह।",
+    hero_p:"AI-संचालित स्वास्थ्य ट्राइएज — ग्रामीण समुदायों को विशेषज्ञ देखभाल तक पहुंच।",
+    hero_btn1:"🧠 लक्षण जांचें",hero_btn2:"📅 अपॉइंटमेंट बुक करें",
+    stat1:"AI स्क्रीनिंग",stat2:"अपॉइंटमेंट",stat3:"यात्रा घंटे बचाए",stat4:"टेलीकंसल्ट",
+    dash_tag:"मेरा डैशबोर्ड",dash_h:"आपका स्वास्थ्य अवलोकन",dash_p:"अपने अपॉइंटमेंट, चेकअप प्रबंधित करें।",
+    apt_h:"हाल के अपॉइंटमेंट",see_all:"+ नया बुक करें",chk_h:"हाल के चेकअप परिणाम",
+    ai_h:"स्मार्ट लक्षण चेकर",analyze_btn:"🔍 लक्षण विश्लेषण करें",
+    vac_h:"टीकाकरण निर्धारित करें",chk_title:"हेल्थ चेकअप बुक करें",
+    tele_h:"डॉक्टर कॉल का अनुरोध करें",
+    con_h:"संपर्क करें",con_p:"हम 24 घंटे मदद के लिए यहां हैं।",
+    bot_name:"हेल्थबॉट AI",bot_status:"ऑनलाइन • तुरंत जवाब",
+    emg_h:"आपातकालीन सेवा",footer_p:"AI ट्राइएज और टेलीमेडिसिन के माध्यम से शहरी-ग्रामीण अंतर को पाटना।",
+  },
+  ta:{
+    nav_home:"முகப்பு",nav_dashboard:"டாஷ்போர்டு",nav_services:"சேவைகள்",nav_ai:"AI சோதனை",
+    nav_tele:"டெலிமெடிசின்",nav_checkups:"பரிசோதனை",nav_contact:"தொடர்பு",nav_vaccination:"தடுப்பூசி",
+    hero_tag:"நகர்ப்புற-கிராமப்புற சுகாதார இடைவெளியை நிரப்புதல்",
+    hero_h1:"உங்கள் ஆரோக்கியம்,<br/><span>எங்கள் முன்னுரிமை.</span><br/>எங்கும்.",
+    hero_p:"AI சுகாதார ட்ரியாஜ் — கிராமப்புற சமூகங்களுக்கு நிபுணர் சேவை.",
+    hero_btn1:"🧠 அறிகுறிகளை சரிபார்க்கவும்",hero_btn2:"📅 சந்திப்பு பதிவு செய்யவும்",
+    dash_h:"உங்கள் சுகாதார கண்ணோட்டம்",ai_h:"புத்திசாலி அறிகுறி சோதனையாளர்",
+    analyze_btn:"🔍 அறிகுறிகளை பகுப்பாய்வு செய்",vac_h:"தடுப்பூசி திட்டமிடுங்கள்",
+    tele_h:"மருத்துவர் அழைப்பை கோரவும்",con_h:"தொடர்பு கொள்ளுங்கள்",
+    bot_name:"ஹெல்த்பாட் AI",bot_status:"ஆன்லைன் • உடனடி பதில்",emg_h:"அவசர சேவை",
+  },
+  kn:{
+    nav_home:"ಮನೆ",nav_dashboard:"ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",nav_services:"ಸೇವೆಗಳು",nav_ai:"AI ಪರೀಕ್ಷೆ",
+    nav_tele:"ಟೆಲಿಮೆಡಿಸಿನ್",nav_checkups:"ಚೆಕ್‌ಅಪ್",nav_contact:"ಸಂಪರ್ಕ",nav_vaccination:"ಲಸಿಕೆ",
+    hero_tag:"ನಗರ-ಗ್ರಾಮೀಣ ಆರೋಗ್ಯ ಅಂತರ ಮುಚ್ಚುವುದು",
+    hero_h1:"ನಿಮ್ಮ ಆರೋಗ್ಯ,<br/><span>ನಮ್ಮ ಆದ್ಯತೆ.</span><br/>ಎಲ್ಲೆಡೆ.",
+    hero_p:"AI ಆಧಾರಿತ ಆರೋಗ್ಯ ತ್ರಿಯಾಜ್ — ಗ್ರಾಮೀಣ ಸಮುದಾಯಗಳಿಗೆ ತಜ್ಞ ಸೇವೆ.",
+    hero_btn1:"🧠 ರೋಗಲಕ್ಷಣ ಪರಿಶೀಲಿಸಿ",hero_btn2:"📅 ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್ ಬುಕ್ ಮಾಡಿ",
+    dash_h:"ನಿಮ್ಮ ಆರೋಗ್ಯ ಅವಲೋಕನ",ai_h:"ಸ್ಮಾರ್ಟ್ ರೋಗಲಕ್ಷಣ ಪರೀಕ್ಷಕ",
+    analyze_btn:"🔍 ರೋಗಲಕ್ಷಣಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಿ",vac_h:"ಲಸಿಕೆ ನಿಗದಿ ಮಾಡಿ",
+    tele_h:"ವೈದ್ಯರ ಕರೆ ಕೋರಿ",con_h:"ಸಂಪರ್ಕಿಸಿ",
+    bot_name:"ಹೆಲ್ತ್‌ಬಾಟ್ AI",bot_status:"ಆನ್‌ಲೈನ್ • ತಕ್ಷಣ ಉತ್ತರ",emg_h:"ತುರ್ತು ಸೇವೆ",
+  },
+  ml:{
+    nav_home:"ഹോം",nav_dashboard:"ഡാഷ്‌ബോർഡ്",nav_services:"സേവനങ്ങൾ",nav_ai:"AI ചെക്ക്",
+    nav_tele:"ടെലിമെഡിസിൻ",nav_checkups:"ചെക്കപ്പ്",nav_contact:"ബന്ധം",nav_vaccination:"വാക്‌സിൻ",
+    hero_tag:"നഗര-ഗ്രാമ ആരോഗ്യ അന്തരം നികത്തുക",
+    hero_h1:"നിങ്ങളുടെ ആരോഗ്യം,<br/><span>ഞങ്ങളുടെ മുൻഗണന.</span><br/>എല്ലായിടത്തും.",
+    hero_p:"AI ആരോഗ്യ ട്രൈആജ് — ഗ്രാമീണ സമൂഹത്തിന് വിദഗ്ധ പരിചരണം.",
+    hero_btn1:"🧠 ലക്ഷണങ്ങൾ പരിശോധിക്കുക",hero_btn2:"📅 അപ്പോയ്ന്റ്‌മെന്റ് ബുക്ക് ചെയ്യുക",
+    dash_h:"നിങ്ങളുടെ ആരോഗ്യ അവലോകനം",ai_h:"സ്മാർട്ട് ലക്ഷണ ചെക്കർ",
+    analyze_btn:"🔍 ലക്ഷണങ്ങൾ വിശകലനം ചെയ്യുക",bot_name:"ഹെൽത്ത്ബോട്ട് AI",emg_h:"അടിയന്തര സേവനം",
+  }
+};
+
+let currentLang = 'en';
+let currentUser = null;
+
+function setLanguage(lang) {
+  currentLang = lang;
+  const t = {...T.en,...(T[lang]||{})};
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if(t[k] !== undefined) el.innerHTML = t[k];
+  });
+  // Update lang cards
+  document.querySelectorAll('.lang-card').forEach(c => c.classList.remove('active'));
+  const lc = document.getElementById('lang-'+lang);
+  if(lc) lc.classList.add('active');
+  showToast('🌐','Language Changed',`Switched to ${lang.toUpperCase()}`,'info');
+}
+
+/* ══════════════════════
+   AUTH
+══════════════════════ */
+function togglePass(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if(inp.type === 'password') {
+    inp.type = 'text';
+    btn.textContent = '🙈';
+  } else {
+    inp.type = 'password';
+    btn.textContent = '👁️';
+  }
+}
+function switchAuth(mode) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) => {
+    t.classList.toggle('active', (i===0 && mode==='login') || (i===1 && mode==='signup'));
+  });
+  document.getElementById('login-form').classList.toggle('active', mode==='login');
+  document.getElementById('signup-form').classList.toggle('active', mode==='signup');
+  document.querySelector('.auth-box h2').textContent = mode==='login' ? 'Welcome Back 👋' : 'Create Account ✨';
+}
+function doLogin() {
+  const email = document.getElementById('login-email').value.trim();
+  const pass = document.getElementById('login-password').value;
+  if(!email || !pass) { showToast('⚠️','Missing Fields','Please enter email and password','warning'); return; }
+  // Extract name from email
+  const name = email.split('@')[0].replace(/[._]/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+  currentUser = {name, email, avatar: name.charAt(0).toUpperCase()};
+  enterApp();
+}
+function doSignup() {
+  const fname = document.getElementById('signup-fname').value.trim();
+  const lname = document.getElementById('signup-lname').value.trim();
+  const email = document.getElementById('signup-email').value.trim();
+  const pass = document.getElementById('signup-password').value;
+  const confirm = document.getElementById('signup-confirm').value;
+  if(!fname||!email||!pass) { showToast('⚠️','Missing Fields','Please fill all required fields','warning'); return; }
+  if(pass !== confirm) { showToast('⚠️','Password Mismatch','Passwords do not match','warning'); return; }
+  const name = fname + (lname?' '+lname:'');
+  currentUser = {name, email, avatar: fname.charAt(0).toUpperCase()};
+  enterApp();
+}
+function enterApp() {
+  document.getElementById('auth-page').style.display = 'none';
+  document.getElementById('main-content').style.display = 'block';
+  // Set profile
+  document.getElementById('nav-profile-name').textContent = currentUser.name.split(' ')[0];
+  document.getElementById('nav-avatar-img').textContent = currentUser.avatar;
+  document.getElementById('dash-name').textContent = currentUser.name;
+  document.getElementById('dash-email').textContent = currentUser.email;
+  document.getElementById('dash-avatar-letter').textContent = currentUser.avatar;
+  showToast('✅','Welcome!',`Hello ${currentUser.name}, you're signed in.`,'success');
+  // init chatbot
+  addChatMessage('bot',`👋 Hello ${currentUser.name}! I'm HealthBot. How can I help you today?`);
+  // set dates
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  const ts = tomorrow.toISOString().split('T')[0];
+  ['apt-date','chk-date'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el){el.min=ts;el.value=ts;}
+  });
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+}
+function doLogout() {
+  document.getElementById('main-content').style.display = 'none';
+  document.getElementById('auth-page').style.display = 'flex';
+  currentUser = null;
+  closeSidebar();
+  showToast('👋','Signed Out','See you soon!','info');
+}
+
+/* ══════════════════════
+   THEME
+══════════════════════ */
+function toggleTheme() {
+  const html = document.documentElement;
+  const dark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', dark ? 'light' : 'dark');
+  document.getElementById('theme-thumb').textContent = dark ? '☀️' : '🌙';
+}
+
+/* ══════════════════════
+   SIDEBAR
+══════════════════════ */
+function toggleSidebar() {
+  document.getElementById('sidebar-panel').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('open');
+}
+function closeSidebar() {
+  document.getElementById('sidebar-panel').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('open');
+}
+
+/* ══════════════════════
+   PROFILE DROPDOWN
+══════════════════════ */
+function toggleProfileDropdown() {
+  document.getElementById('profile-dropdown').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  const dd = document.getElementById('profile-dropdown');
+  const prof = document.getElementById('nav-profile');
+  if(dd && !prof?.contains(e.target)) dd.classList.remove('open');
+  // close attach options
+  const ao = document.getElementById('attach-options');
+  if(ao && ao.classList.contains('open')) {
+    if(!ao.parentElement?.contains(e.target)) ao.classList.remove('open');
+  }
+  const cap = document.getElementById('chat-attach-popup');
+  if(cap && cap.classList.contains('open')) {
+    if(!cap.parentElement?.contains(e.target)) cap.classList.remove('open');
+  }
+});
+
+/* ══════════════════════
+   PROFILE PHOTO
+══════════════════════ */
+function updateProfilePhoto(input) {
+  if(!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const src = e.target.result;
+    // Update dash avatar
+    document.getElementById('dash-avatar-letter').style.display = 'none';
+    const img = document.getElementById('dash-avatar-img');
+    img.src = src; img.style.display = 'block';
+    // Update nav
+    const navAv = document.getElementById('nav-avatar-img');
+    navAv.innerHTML = `<img src="${src}" style="width:100%;height:100%;object-fit:cover;border-radius:50%"/>`;
+    showToast('📷','Photo Updated','Profile photo changed successfully','success');
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+/* ══════════════════════
+   LOCATION
+══════════════════════ */
+function refreshLocation() {
+  if(navigator.geolocation) {
+    document.getElementById('location-text').textContent = 'Detecting location…';
+    navigator.geolocation.getCurrentPosition(pos => {
+      document.getElementById('location-text').textContent = `${pos.coords.latitude.toFixed(3)}°N, ${pos.coords.longitude.toFixed(3)}°E`;
+    }, () => {
+      document.getElementById('location-text').textContent = 'Anantapur, Andhra Pradesh';
+    });
+  }
+}
+
+/* ══════════════════════
+   AI TRIAGE
+══════════════════════ */
+function addSymptom(sym) {
+  const ta = document.getElementById('symptom-input');
+  if(ta.value && !ta.value.endsWith(' ')) ta.value += ', ';
+  ta.value += sym; ta.focus();
+}
+function toggleAttachOptions() {
+  document.getElementById('attach-options').classList.toggle('open');
+}
+async function analyzeSymptoms() {
+  const symptoms = document.getElementById('symptom-input').value.trim();
+  if(!symptoms) { showToast('⚠️','No Symptoms','Please enter your symptoms first','warning'); return; }
+  const btn = document.getElementById('analyze-btn');
+  const spinner = document.getElementById('analyze-spinner');
+  const btnText = document.getElementById('analyze-text');
+  btn.disabled=true; spinner.style.display='block';
+  btnText.textContent = 'Analyzing…';
+  await new Promise(r=>setTimeout(r,1800));
+  const data = clientTriage(symptoms);
+  displayResult(data);
+  btn.disabled=false; spinner.style.display='none';
+  const t={...T.en,...(T[currentLang]||{})};
+  btnText.textContent = t.analyze_btn || '🔍 Analyze Symptoms';
+}
+function clientTriage(symptoms) {
+  const s = symptoms.toLowerCase();
+  const HIGH=['chest pain','breathing','cannot breathe','seizure','unconscious','stroke','heart','cardiac'];
+  const MED=['fever','cough','vomiting','diarrhea','headache','fatigue','dizziness','body ache','infection','cold'];
+  if(HIGH.some(k=>s.includes(k))) return {
+    risk_level:'HIGH',condition:'Possible Cardiac / Respiratory Emergency',
+    recommendation:'Seek emergency care immediately. Call 108 without delay.',
+    referral_type:'emergency',referral_message:'🚑 Emergency Hospital Referral',
+    color:'#ef4444',badge:'🔴 HIGH RISK',impact:'Critical condition flagged. Ambulance dispatch recommended.'
+  };
+  if(MED.some(k=>s.includes(k))) return {
+    risk_level:'MEDIUM',condition:'Possible Infection / Systemic Illness',
+    recommendation:'Consult a doctor within 24–48 hours. Rest and hydrate.',
+    referral_type:'telemedicine',referral_message:'📞 Book Teleconsultation',
+    color:'#f97316',badge:'🟠 MEDIUM RISK',impact:'Teleconsultation saves rural patients 4–6 hours of travel.'
+  };
+  return {
+    risk_level:'LOW',condition:'Minor Symptoms — Likely Non-Critical',
+    recommendation:'Rest and monitor. Visit local clinic if symptoms worsen.',
+    referral_type:'local_clinic',referral_message:'🏥 Visit Nearby Health Centre',
+    color:'#22c55e',badge:'🟢 LOW RISK',impact:'Local care prevents unnecessary city hospital visits.'
+  };
+}
+function displayResult(data) {
+  document.getElementById('result-empty').style.display='none';
+  const content = document.getElementById('result-content');
+  content.style.display='block';
+  const badge = document.getElementById('risk-badge');
+  badge.textContent=data.badge;
+  badge.style.background=data.color+'22';
+  badge.style.color=data.color;
+  badge.style.border=`2px solid ${data.color}`;
+  document.getElementById('result-condition').textContent=data.condition;
+  document.getElementById('result-recommendation').textContent=data.recommendation;
+  const refCard=document.getElementById('referral-card');
+  refCard.innerHTML=`<div class="ref-title" style="color:${data.color}">${data.referral_message}</div><div class="ref-msg">Smart referral based on symptom severity</div>`;
+  refCard.style.borderColor=data.color;refCard.style.background=data.color+'11';
+  document.getElementById('impact-text').textContent=data.impact;
+  const refSection=document.getElementById('referral-section');
+  const refArea=document.getElementById('referral-action-area');
+  refSection.classList.add('show');
+  const rCards={
+    emergency:{icon:'🚑',title:'Emergency Hospital Required',desc:'Immediate specialist attention needed. Referral bypasses normal queues.',btnText:'🚨 Call 108 Now',btnColor:'#ef4444',action:"window.open('tel:108')"},
+    telemedicine:{icon:'📞',title:'Teleconsultation Recommended',desc:'Specialist can assess remotely — no travel needed. Saves 4–6 hours.',btnText:'📞 Request Doctor Call',btnColor:'#0077cc',action:"scrollToSection('telemedicine')"},
+    local_clinic:{icon:'🏥',title:'Visit Local Health Centre',desc:'Your condition can be managed at nearest Primary Health Centre.',btnText:'📅 Book Local Appointment',btnColor:'#22c55e',action:"openModal('appointment-modal')"}
+  };
+  const rc=rCards[data.referral_type]||rCards.local_clinic;
+  refArea.innerHTML=`<div class="referral-action-card" style="border-color:${rc.btnColor};background:${rc.btnColor}11"><div class="ra-icon">${rc.icon}</div><h4>${rc.title}</h4><p>${rc.desc}</p><button class="btn-referral" style="background:${rc.btnColor}" onclick="${rc.action}">${rc.btnText}</button></div>`;
+  content.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const lvl=data.risk_level;
+  showToast(lvl==='HIGH'?'🔴':lvl==='MEDIUM'?'🟠':'🟢','Analysis Complete',`Risk Level: ${lvl}`,lvl==='HIGH'?'danger':lvl==='MEDIUM'?'warning':'success');
+}
+
+/* ══════════════════════
+   APPOINTMENTS
+══════════════════════ */
+async function bookAppointment() {
+  const name=document.getElementById('apt-name').value.trim();
+  const email=document.getElementById('apt-email').value.trim();
+  const phone=document.getElementById('apt-phone').value.trim();
+  const date=document.getElementById('apt-date').value;
+  if(!name||!email||!phone||!date){showToast('⚠️','Missing Fields','Please fill all required fields','warning');return;}
+  closeModal('appointment-modal');
+  showToast('✅','Appointment Booked!',`Thank you ${name}. Our staff will contact you soon.`,'success');
+  addAppointmentToDash(name, date, 'Confirmed');
+  ['apt-name','apt-email','apt-phone'].forEach(id=>document.getElementById(id).value='');
+}
+function addAppointmentToDash(name, date, status) {
+  const list = document.getElementById('apt-list');
+  const item = document.createElement('div');
+  item.className='apt-item';
+  item.innerHTML=`<div class="apt-icon">🩺</div><div class="apt-info"><div class="apt-type">New: ${name}</div><div class="apt-date">📅 ${date}</div></div><span class="apt-status status-confirmed">${status}</span>`;
+  list.insertBefore(item, list.firstChild);
+  const num = parseInt(document.getElementById('ps-apts').textContent)||0;
+  document.getElementById('ps-apts').textContent = num+1;
+}
+function selectCheckup(el,name) {
+  document.querySelectorAll('.checkup-item').forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('chk-test').value=name;
+}
+async function bookCheckup() {
+  const name=document.getElementById('chk-name').value.trim();
+  const phone=document.getElementById('chk-phone').value.trim();
+  const test=document.getElementById('chk-test').value;
+  const date=document.getElementById('chk-date').value;
+  if(!name||!phone||!test||!date){showToast('⚠️','Missing Fields','Please select a test and fill all required fields','warning');return;}
+  showToast('✅','Checkup Scheduled!',`${test} booked for ${name}.`,'success');
+  const num=parseInt(document.getElementById('ps-chk').textContent)||0;
+  document.getElementById('ps-chk').textContent=num+1;
+  document.getElementById('chk-name').value='';document.getElementById('chk-phone').value='';
+  document.getElementById('chk-test').value='';
+  document.querySelectorAll('.checkup-item').forEach(i=>i.classList.remove('selected'));
+}
+let selectedVaccine='',selectedDose='1st Dose';
+function selectVaccine(el,name) {
+  document.querySelectorAll('.vaccine-card').forEach(i=>i.classList.remove('selected'));
+  el.classList.add('selected');selectedVaccine=name;
+  document.getElementById('vac-vaccine').value=name;
+}
+function selectDose(btn,dose) {
+  document.querySelectorAll('.dose-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');selectedDose=dose;
+}
+async function bookVaccination() {
+  const name=document.getElementById('vac-name').value.trim();
+  const phone=document.getElementById('vac-phone').value.trim();
+  if(!name||!phone||!selectedVaccine){showToast('⚠️','Missing Info','Please select a vaccine and fill your details','warning');return;}
+  showToast('💉','Vaccination Scheduled!',`${selectedVaccine} (${selectedDose}) booked for ${name}.`,'success');
+  const num=parseInt(document.getElementById('ps-vac').textContent)||0;
+  document.getElementById('ps-vac').textContent=num+1;
+  document.getElementById('vac-name').value='';document.getElementById('vac-phone').value='';
+  document.getElementById('vac-vaccine').value='';selectedVaccine='';
+  document.querySelectorAll('.vaccine-card').forEach(i=>i.classList.remove('selected'));
+}
+async function requestTelemedicine() {
+  const name=document.getElementById('tele-name').value.trim();
+  const phone=document.getElementById('tele-phone').value.trim();
+  if(!name||!phone){showToast('⚠️','Missing Info','Name and phone are required','warning');return;}
+  showToast('📞','Doctor Call Requested!',`A doctor will call ${name} at ${phone} within 30 minutes.`,'success');
+  const num=parseInt(document.getElementById('ps-tele').textContent)||0;
+  document.getElementById('ps-tele').textContent=num+1;
+  document.getElementById('tele-name').value='';document.getElementById('tele-phone').value='';
+  document.getElementById('tele-symptoms').value='';
+}
+async function requestEmergency() {
+  const name=document.getElementById('emg-name').value.trim();
+  const phone=document.getElementById('emg-phone').value.trim();
+  if(!name||!phone){showToast('⚠️','Missing Info','Patient name and contact are required','warning');return;}
+  showToast('🚑','Emergency Dispatched!',`Ambulance dispatched for ${name}. Call 108 if no response in 5 mins.`,'danger');
+}
+function sendContact() {
+  const name=document.getElementById('contact-name').value.trim();
+  const email=document.getElementById('contact-email').value.trim();
+  const message=document.getElementById('contact-message').value.trim();
+  if(!name||!email||!message){showToast('⚠️','Missing Fields','Please fill all required fields','warning');return;}
+  showToast('✅','Message Sent!',`Thank you ${name}. We'll respond within 24 hours.`,'success');
+  document.getElementById('contact-name').value='';document.getElementById('contact-email').value='';document.getElementById('contact-message').value='';
+}
+
+/* ══════════════════════
+   CHATBOT
+══════════════════════ */
+const chatResponses = {
+  'chest pain':'⚠️ Chest pain can be serious. Please call 108 immediately or use the AI Symptom Checker.',
+  'fever':'🌡️ Rest well, stay hydrated, take paracetamol if over 38°C. If fever persists 3+ days, book a teleconsult.',
+  'appointment':'📅 Book by clicking "Book Appointment" in the navigation, or scroll to any service section.',
+  'telemedicine':'📞 Our telemedicine connects you with specialists within 30 minutes. Go to Telemedicine section.',
+  'vaccine':'💉 We offer Polio, TT, COVID-19, Dengue, and Chikungunya vaccines. Visit the Vaccination section.',
+  'emergency':'🚑 For emergencies, call 108 immediately or use the Emergency section on this page.',
+  'hello':'👋 Hello! I\'m HealthBot. How can I help you today?',
+  'hi':'👋 Hi there! What health concern can I help you with?',
+  'help':'🏥 I can help with: symptoms, appointments, vaccines, telemedicine, and emergency guidance.',
+  default:'🤔 I can help with symptoms, appointments, vaccinations, and telemedicine. Please clarify your question or use the AI Symptom Checker.'
+};
+let chatOpen=false;
+function toggleChatbot() {
+  chatOpen=!chatOpen;
+  document.getElementById('chatbot-window').classList.toggle('open',chatOpen);
+  if(chatOpen){
+    document.getElementById('chat-notif').style.display='none';
+    setTimeout(()=>document.getElementById('chat-input').focus(),200);
+  }
+}
+function toggleChatAttach() {
+  document.getElementById('chat-attach-popup').classList.toggle('open');
+}
+function addChatMessage(role,text) {
+  const container=document.getElementById('chat-messages');
+  const msg=document.createElement('div');
+  msg.className=`chat-msg ${role}`;
+  msg.innerHTML=role==='bot'
+    ?`<div class="chat-msg-icon">🤖</div><div class="chat-bubble">${text}</div>`
+    :`<div class="chat-bubble">${text}</div><div class="chat-msg-icon">👤</div>`;
+  container.appendChild(msg);
+  container.scrollTop=container.scrollHeight;
+}
+function sendChat() {
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();
+  if(!text) return;
+  addChatMessage('user',text);
+  input.value='';
+  setTimeout(()=>{
+    const lower=text.toLowerCase();
+    let response=chatResponses.default;
+    for(const [key,val] of Object.entries(chatResponses)){
+      if(lower.includes(key)){response=val;break;}
+    }
+    addChatMessage('bot',response);
+  },700);
+}
+function handleChatFile(input,type) {
+  if(!input.files[0]) return;
+  const name=input.files[0].name;
+  addChatMessage('user',`📎 Uploaded ${type}: ${name}`);
+  document.getElementById('chat-attach-popup').classList.remove('open');
+  setTimeout(()=>{
+    addChatMessage('bot',`✅ I received "${name}". For medical document analysis, please book a telemedicine consultation so a doctor can review it properly.`);
+  },800);
+}
+function openCameraChat() {
+  const input=document.createElement('input');
+  input.type='file';input.accept='image/*';input.capture='environment';
+  input.onchange=e=>{
+    if(e.target.files[0]) {
+      addChatMessage('user','📷 Photo captured');
+      document.getElementById('chat-attach-popup').classList.remove('open');
+      setTimeout(()=>addChatMessage('bot','📷 Photo received! A doctor will review it during your telemedicine consultation.'),800);
+    }
+  };
+  input.click();
+}
+
+/* ══════════════════════
+   VOICE
+══════════════════════ */
+let recognition=null,isRecording=false;
+function toggleMic() {
+  const supported='webkitSpeechRecognition' in window||'SpeechRecognition' in window;
+  if(!supported){showToast('⚠️','Not Supported','Voice input not supported in this browser','warning');return;}
+  if(isRecording){recognition&&recognition.stop();isRecording=false;return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  recognition=new SR();
+  const lm={en:'en-IN',te:'te-IN',hi:'hi-IN',ta:'ta-IN',kn:'kn-IN',ml:'ml-IN'};
+  recognition.lang=lm[currentLang]||'en-IN';
+  recognition.onresult=e=>{
+    const t=e.results[0][0].transcript;
+    const ta=document.getElementById('symptom-input');
+    if(ta) ta.value+=(ta.value?', ':'')+t;
+    showToast('🎤','Voice Captured',t,'success');
+  };
+  recognition.onend=()=>{isRecording=false;};
+  recognition.start();isRecording=true;
+  showToast('🎤','Listening…',`Speak in ${currentLang.toUpperCase()}`,'info');
+}
+function openCamera() {
+  const input=document.createElement('input');
+  input.type='file';input.accept='image/*';input.capture='environment';
+  input.onchange=e=>{if(e.target.files[0])showToast('📷','Photo Captured','Image attached for consultation.','success');};
+  input.click();
+}
+function handleFileUpload(input,type) {
+  if(!input.files[0]) return;
+  const name=input.files[0].name;
+  document.getElementById('attach-options').classList.remove('open');
+  showToast('📎','File Attached',`"${name}" will be shared with the doctor`,'success');
+}
+
+/* ══════════════════════
+   MODAL
+══════════════════════ */
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(o=>{
+  o.addEventListener('click',e=>{if(e.target===o)o.classList.remove('open');});
+});
+
+/* ══════════════════════
+   NAV SCROLL
+══════════════════════ */
+function scrollToSection(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+function closeMobileNav(){document.getElementById('mobile-nav').classList.remove('open');}
+
+const sections=document.querySelectorAll('section[id]');
+const navLinks=document.querySelectorAll('.nav-links a');
+new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) navLinks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
+  });
+},{threshold:0.4}).observe && sections.forEach(s=>new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)navLinks.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));});
+},{threshold:0.3}).observe(s));
+
+/* ══════════════════════
+   TOAST
+══════════════════════ */
+function showToast(icon,title,message,type='info') {
+  const container=document.getElementById('toast-container');
+  const toast=document.createElement('div');
+  toast.className='toast';
+  const bc={success:'#22c55e',warning:'#f97316',danger:'#ef4444',info:'#0077cc'};
+  toast.style.borderLeft=`4px solid ${bc[type]||bc.info}`;
+  toast.innerHTML=`<div class="toast-icon">${icon}</div><div class="toast-body"><div class="toast-title">${title}</div><div class="toast-msg">${message}</div></div><button class="toast-close" onclick="removeToast(this.parentElement)">✕</button>`;
+  container.appendChild(toast);
+  setTimeout(()=>removeToast(toast),5000);
+}
+function removeToast(toast) {
+  if(!toast||!toast.parentElement) return;
+  toast.classList.add('removing');
+  setTimeout(()=>toast.remove(),300);
+}
+</script>
+</body>
+</html>
